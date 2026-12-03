@@ -1,0 +1,43 @@
+{
+  "name": "dang-bai-maps",
+  "productName": "Đăng bài Maps",
+  "version": "1.0.0",
+  "description": "Phần mềm đăng bài Google Business Profile (Google Maps)",
+  "author": "Nam Hong",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "vn.namhong.dangbaimaps",
+    "productName": "Đăng bài Maps",
+    "executableName": "DangBaiMaps",
+    "artifactName": "DangBaiMaps-Setup-${version}.${ext}",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "setup.html", "offline.html", "app-config.json", "build/icon.png"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Đăng bài Maps",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [{ "provider": "github", "releaseType": "release" }]
+  }
+}

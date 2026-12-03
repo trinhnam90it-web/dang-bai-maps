@@ -1,0 +1,47 @@
+# Build file cài đặt Windows (.exe) và phát hành bản cập nhật tự động.
+# Cách dùng: GitHub > Actions > "Phát hành phần mềm Windows" > Run workflow > nhập số phiên bản (vd 1.0.1)
+name: Phát hành phần mềm Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Số phiên bản mới (lớn hơn bản trước, vd 1.0.1)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - run: npm ci
+
+      - name: Ghi địa chỉ máy chủ và số phiên bản
+        shell: bash
+        env:
+          SERVER_URL: ${{ vars.APP_URL }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          echo "{ \"serverUrl\": \"$SERVER_URL\" }" > app-config.json
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Build và phát hành lên GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx electron-builder --win --publish always
+          -c.publish.owner=${{ github.repository_owner }}
+          -c.publish.repo=${{ github.event.repository.name }}
