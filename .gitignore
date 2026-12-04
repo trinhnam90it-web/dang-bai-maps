@@ -9,3 +9,6 @@ desktop/dist
 desktop/server
 desktop/schema.sql
 desktop/huong-dan
+
+# Gói tải về gửi người dùng
+*.zip
