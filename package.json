@@ -25,5 +25,9 @@
     "@types/react-dom": "^19.3.0",
     "marked": "^18.4.0",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trinhnam90it-web/dang-bai-maps.git"
   }
 }
