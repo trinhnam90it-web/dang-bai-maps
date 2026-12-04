@@ -1,4 +1,5 @@
 import { allowedLocationIds, requireUser } from "@/lib/auth";
+import { getConfig } from "@/lib/config";
 import { getSetting, sql, type LocationRow } from "@/lib/db";
 import { uploadEnabled } from "@/lib/storage";
 import Nav from "../../nav";
@@ -31,7 +32,7 @@ export default async function NewPostPage() {
             locations={locations.map((l) => ({ id: l.id, title: l.title, address: l.address }))}
             defaultCtaUrl={defaultCtaUrl}
             canUpload={uploadEnabled()}
-            aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)}
+            aiEnabled={Boolean(await getConfig("ANTHROPIC_API_KEY"))}
             needApproval={needApproval}
           />
         )}

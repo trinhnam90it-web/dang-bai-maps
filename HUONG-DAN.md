@@ -1,148 +1,204 @@
-# Hướng dẫn cài đặt app "Đăng bài Google Maps"
+# Hướng dẫn sử dụng phần mềm "Đăng bài Maps" (dành cho người mới)
 
-App giúp nhân viên đăng bài lên các địa điểm Google Business Profile (Google Maps) **mà không cần biết tài khoản Google của chủ doanh nghiệp**. Chủ doanh nghiệp kết nối Google 1 lần, tạo tài khoản cho nhân viên, giao địa điểm cho từng người.
+Phần mềm giúp bạn đăng bài lên các địa điểm doanh nghiệp trên **Google Maps** (Google Business Profile) ngay trên máy tính Windows: tự viết hoặc nhờ AI viết, đăng nhiều địa điểm cùng lúc, hẹn giờ đăng.
 
-**Tính năng**
-- Đăng bài lên 1 hoặc nhiều địa điểm cùng lúc, kèm ảnh và nút bấm (Gọi ngay, Tìm hiểu thêm, Đặt hàng...)
-- AI viết bài: mỗi địa điểm một bài khác nhau, có nhắc khu vực (tốt cho SEO local)
-- Hẹn giờ đăng, tự đăng đúng giờ
-- Phân quyền nhân viên theo địa điểm, tuỳ chọn bắt buộc duyệt bài
-- Xem lỗi, thử lại, xoá bài (xoá cả trên Google)
+> Đọc lần lượt từ trên xuống. Phần 1–4 làm **một lần duy nhất**. Hằng ngày bạn chỉ cần Phần 5.
 
-**Chi phí dự kiến:** Vercel và Supabase gói miễn phí đủ dùng cho 5 địa điểm. AI viết bài tính theo lượt dùng, mỗi lần viết 5 bài chỉ khoảng vài trăm đến 1–2 nghìn đồng.
+**Mục lục**
+1. Tải và cài đặt phần mềm
+2. Mở lần đầu – tạo tài khoản quản trị
+3. Lấy khoá Google (làm 1 lần, mất khoảng 20 phút)
+4. Kết nối Google Maps
+5. Đăng bài hằng ngày
+6. Khoá AI viết bài (không bắt buộc)
+7. Thêm nhân viên
+8. Phiên bản và cập nhật
+9. Sao lưu dữ liệu
+10. Lỗi thường gặp
 
 ---
 
-## Bước 1. Xin quyền Google Business Profile API (làm NGAY vì phải chờ duyệt)
+## 1. Tải và cài đặt phần mềm
 
-1. Vào https://console.cloud.google.com, đăng nhập bằng tài khoản Google **đang quản lý 5 địa điểm**, tạo một Project mới (VD: `dang-bai-maps`).
-2. Ghi lại **Project number** (trang chủ Project).
-3. Vào trang đăng ký quyền truy cập: https://developers.google.com/my-business/content/prereqs → bấm vào form **"GBP API contact form"**, chọn *Application for Basic API Access*. Điền:
-   - Email: email của tài khoản trên
-   - Project number: số ở bước 2
-   - Mô tả: "Công cụ nội bộ để đăng bài cho 5 địa điểm doanh nghiệp của tôi"
-4. Chờ Google duyệt (thường vài ngày đến 2 tuần, có email báo). **Khi chưa được duyệt, app sẽ báo lỗi quota/permission khi kết nối — đó là bình thường.**
+1. Mở trang tải phần mềm: `https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases/latest`
+   (thay bằng tên tài khoản và repo GitHub của bạn).
+2. Ở mục **Assets**, bấm file **`DangBaiMaps-Setup-1.0.0.exe`** để tải về.
+3. Mở file vừa tải.
+   - Nếu Windows hiện **"Windows đã bảo vệ PC của bạn"**, bấm **Thông tin thêm** → **Vẫn chạy**.
+     Thông báo này xuất hiện vì phần mềm chưa mua chữ ký số, không phải virus.
+4. Phần mềm tự cài trong vài giây, sau đó có biểu tượng **Đăng bài Maps** trên màn hình (Desktop).
 
-Trong lúc chờ, làm tiếp các bước dưới.
+**Yêu cầu:** Windows 10 hoặc 11 (64-bit), có Internet.
 
-## Bước 2. Bật API và tạo OAuth client
+---
 
-Trong Google Cloud Console (đúng Project ở trên):
+## 2. Mở lần đầu – tạo tài khoản quản trị
 
-1. **APIs & Services → Library**, tìm và bấm **Enable** cho cả 3:
-   - My Business Account Management API
-   - My Business Business Information API
-   - Google My Business API
-2. **APIs & Services → OAuth consent screen**:
-   - User type: **External**
-   - App name: Đăng bài Maps; điền email hỗ trợ
-   - Scopes: thêm `https://www.googleapis.com/auth/business.manage`
-   - Sau khi tạo xong, bấm **Publish app** (chuyển sang *In production*). Nếu để *Testing*, kết nối Google sẽ tự hết hạn sau 7 ngày. Khi đăng nhập Google sẽ cảnh báo "ứng dụng chưa được xác minh" → bấm *Nâng cao → Tiếp tục*, vì đây là app của chính bạn.
-3. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
-   - Application type: **Web application**
-   - Authorized redirect URIs: `https://TEN-APP.vercel.app/api/google/callback` (điền sau Bước 4 khi đã có địa chỉ web thật)
-   - Lưu lại **Client ID** và **Client secret**.
+1. Bấm đúp biểu tượng **Đăng bài Maps**.
+2. Màn hình **Thiết lập lần đầu** hiện ra. Nhập tên, email và mật khẩu (tối thiểu 8 ký tự).
+   Đây là tài khoản của **phần mềm**, không phải tài khoản Google. Hãy ghi lại mật khẩu.
+3. Bấm **Tạo tài khoản quản trị**.
 
-## Bước 3. Tạo cơ sở dữ liệu Supabase
+---
 
-1. Đăng ký https://supabase.com → **New project** (Region: Singapore).
-2. **SQL Editor** → dán toàn bộ nội dung file `db/schema.sql` → **Run**.
-3. **Connect** (nút trên cùng) → mục **Transaction pooler** → copy chuỗi kết nối (cổng 6543), thay `[YOUR-PASSWORD]` bằng mật khẩu database. Đây là `DATABASE_URL`.
-4. (Tuỳ chọn, để tải ảnh trực tiếp) **Storage → New bucket** tên `post-images`, bật **Public bucket**. Vào **Project Settings → API** lấy `Project URL` (= `SUPABASE_URL`) và `service_role` key (= `SUPABASE_SERVICE_ROLE_KEY`). Không có bước này thì vẫn đăng ảnh được bằng cách dán link ảnh.
+## 3. Lấy khoá Google (làm 1 lần)
 
-## Bước 4. Đưa app lên Vercel
+Google bắt buộc mỗi phần mềm phải có "khoá" riêng mới được đăng bài lên Maps. Bạn tự tạo khoá này **miễn phí**.
 
-1. Tạo repo trên https://github.com (để **Private**) và đưa thư mục code này lên.
-2. Vào https://vercel.com → **Add New → Project** → chọn repo vừa tạo.
-3. Mục **Environment Variables**, thêm các biến trong file `.env.example`:
+> **Quan trọng:** dùng đúng tài khoản Google **đang quản lý các địa điểm** trên Google Maps cho mọi bước dưới đây.
 
-| Biến | Giá trị |
+### 3.1. Tạo dự án
+1. Vào https://console.cloud.google.com và đăng nhập.
+2. Bấm ô chọn dự án ở góc trên bên trái → **Dự án mới (New Project)**.
+3. Đặt tên, ví dụ `dang-bai-maps` → **Tạo (Create)**. Chờ vài giây rồi chọn dự án vừa tạo.
+
+### 3.2. Xin quyền dùng Google Business Profile API (phải chờ Google duyệt)
+1. Ở trang chủ dự án, ghi lại **Project number** (một dãy số).
+2. Vào https://developers.google.com/my-business/content/prereqs, tìm và bấm vào **form liên hệ GBP API (GBP API contact form)**.
+3. Chọn **Application for Basic API Access** và điền:
+   - Email: email Google của bạn
+   - Project number: dãy số ở bước 1
+   - Mô tả mục đích: *"Phần mềm nội bộ để đăng bài cho các địa điểm doanh nghiệp của tôi"*
+4. Gửi đi. Google sẽ trả lời qua email, thường sau **vài ngày đến 2 tuần**.
+   **Trước khi được duyệt, phần mềm sẽ báo lỗi khi kết nối. Điều này là bình thường.** Bạn cứ làm tiếp các bước sau.
+
+### 3.3. Bật 3 API
+1. Trên thanh tìm kiếm của Google Cloud, gõ lần lượt từng tên dưới đây, bấm vào kết quả rồi bấm **Bật (Enable)**:
+   - **My Business Account Management API**
+   - **My Business Business Information API**
+   - **Google My Business API**
+
+### 3.4. Khai báo màn hình đồng ý
+1. Tìm **Google Auth Platform** (hoặc **OAuth consent screen**) → **Bắt đầu (Get started)**.
+2. Tên ứng dụng: `Đăng bài Maps`; email hỗ trợ: email của bạn.
+3. Đối tượng (Audience): chọn **Bên ngoài (External)**.
+4. Thông tin liên hệ: email của bạn → đồng ý điều khoản → **Tạo**.
+5. Vào mục **Đối tượng (Audience)** → bấm **Xuất bản ứng dụng (Publish app)** → **Xác nhận**.
+   Nếu bỏ qua bước này, kết nối Google sẽ tự mất sau 7 ngày.
+
+### 3.5. Tạo khoá (Client ID và Client Secret)
+1. Vào mục **Ứng dụng khách (Clients)** → **Tạo ứng dụng khách (Create client)**.
+2. Loại ứng dụng (Application type): chọn **Ứng dụng dành cho máy tính (Desktop app)**.
+3. Tên: `Đăng bài Maps` → **Tạo**.
+4. Màn hình hiện **Client ID** và **Client secret**. Bấm **Tải JSON xuống** để lưu lại, hoặc sao chép từng mã.
+
+### 3.6. Nhập khoá vào phần mềm
+1. Trong phần mềm, bấm **Cài đặt** trên thanh menu.
+2. Dán **Client ID** vào ô *Google Client ID*, dán **Client secret** vào ô *Google Client Secret*.
+3. Bấm **Lưu khoá**.
+
+---
+
+## 4. Kết nối Google Maps
+
+> Chỉ làm được sau khi Google đã duyệt quyền API (mục 3.2).
+
+1. Bấm **Kết nối Google** trên thanh menu → bấm nút **Kết nối Google**.
+2. Trình duyệt (Chrome/Edge) tự mở. Đăng nhập tài khoản Google đang quản lý các địa điểm.
+3. Nếu Google báo **"Google chưa xác minh ứng dụng này"**, bấm **Nâng cao** → **Đi tới Đăng bài Maps**. Đây là ứng dụng của chính bạn.
+4. Tick chọn quyền rồi bấm **Tiếp tục / Cho phép**.
+5. Trình duyệt hiện **"✅ Kết nối Google thành công"**. Quay lại phần mềm: danh sách địa điểm tự hiện ra.
+
+---
+
+## 5. Đăng bài hằng ngày
+
+1. Bấm **+ Tạo bài**.
+2. **Chọn địa điểm:** tick từng địa điểm, hoặc **Chọn tất cả**.
+3. **Nội dung**, có 2 cách:
+   - **Tự viết:** gõ vào ô nội dung. Nếu đăng nhiều địa điểm, nên tick **Viết riêng cho từng địa điểm**.
+   - **Nhờ AI viết:** nhập chủ đề, từ khoá, thông tin thêm → bấm **AI viết bài**. AI viết mỗi địa điểm một bài khác nhau, bạn đọc và sửa lại nếu cần.
+4. **Ảnh:** dán link ảnh bắt đầu bằng `https://` (ví dụ ảnh trên website của bạn). Ảnh phải là JPG/PNG, tối thiểu 250×250 điểm ảnh.
+5. **Nút bấm:** *Gọi ngay* (dùng số điện thoại của địa điểm), hoặc *Tìm hiểu thêm*, *Đặt hàng*… kèm link website.
+6. **Thời gian:** *Đăng ngay*, hoặc *Hẹn giờ* rồi chọn ngày giờ.
+7. Bấm **Đăng**. Kết quả hiện ở trang **Bài đăng**:
+   - **Đã đăng**: bấm *Xem trên Google* để kiểm tra.
+   - **Lỗi**: đọc dòng báo lỗi màu đỏ, sửa rồi bấm *Thử lại*.
+
+**Về bài hẹn giờ:**
+- Bài chỉ tự đăng khi **máy tính đang bật và phần mềm đang chạy**.
+- Bấm dấu ✕ đóng cửa sổ thì phần mềm **vẫn chạy ngầm** ở khay hệ thống (góc phải dưới, cạnh đồng hồ) và vẫn tự đăng. Muốn tắt hẳn: chuột phải biểu tượng ở khay → **Thoát**.
+- Nên bật **Khởi động cùng Windows**: chuột phải biểu tượng ở khay → tick **Khởi động cùng Windows**.
+- Nếu đã quá giờ hẹn mà máy đang tắt, bài sẽ được đăng ngay khi bạn mở lại phần mềm.
+
+**Mẹo SEO:**
+- Mỗi địa điểm nên đăng 2–3 bài/tuần, đều đặn.
+- Không đăng y hệt một nội dung cho nhiều địa điểm.
+- Dùng ảnh thật của xưởng và sản phẩm.
+- Không ghi số điện thoại hay link trong nội dung, vì Google hay từ chối. Hãy dùng nút bấm.
+
+---
+
+## 6. Khoá AI viết bài (không bắt buộc)
+
+1. Vào https://console.anthropic.com, đăng ký tài khoản và nạp tiền (tối thiểu khoảng 5 USD, dùng được rất lâu: mỗi lần viết 5 bài chỉ tốn vài trăm đến 1–2 nghìn đồng).
+2. Vào **API Keys** → **Create Key** → sao chép khoá (bắt đầu bằng `sk-ant-`).
+3. Trong phần mềm: **Cài đặt** → dán vào ô *Khoá AI* → **Lưu khoá**.
+4. Từ giờ trang **+ Tạo bài** sẽ có ô **✨ AI viết bài**.
+
+---
+
+## 7. Thêm nhân viên
+
+Nhân viên dùng chung máy này nhưng đăng nhập bằng tài khoản riêng, không cần biết tài khoản Google của bạn.
+
+1. Bấm **Nhân viên** → nhập họ tên, email, mật khẩu → tick các địa điểm họ được đăng → **Tạo tài khoản**.
+2. Muốn kiểm duyệt bài của nhân viên: **Cài đặt** → tick **Bài của nhân viên phải được duyệt**.
+   Bài chờ duyệt hiện ở trang **Bài đăng**, bạn bấm **Duyệt** hoặc **Từ chối**.
+3. Đổi người dùng: bấm **Đăng xuất** ở góc phải trên.
+
+> Phần mềm chạy trên **một máy**. Nhân viên ở nơi khác (ví dụ Hà Nội) không dùng chung được dữ liệu với máy này.
+
+---
+
+## 8. Phiên bản và cập nhật
+
+**Xem phiên bản đang dùng:** trên thanh tiêu đề cửa sổ (ví dụ *Đăng bài Maps 1.0.0*), hoặc menu **Trợ giúp → Thông tin phiên bản**.
+
+**Cách đánh số phiên bản `A.B.C`:**
+
+| Ví dụ | Ý nghĩa |
 |---|---|
-| `DATABASE_URL` | chuỗi kết nối ở Bước 3 |
-| `SESSION_SECRET` | chuỗi ngẫu nhiên dài ≥ 32 ký tự (gõ bừa chữ + số, giữ bí mật) |
-| `APP_URL` | địa chỉ web của app, VD `https://dang-bai-maps.vercel.app` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | ở Bước 2 |
-| `CRON_SECRET` | một chuỗi ngẫu nhiên khác |
-| `ANTHROPIC_API_KEY` | (tuỳ chọn) key AI lấy tại https://console.anthropic.com |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | (tuỳ chọn) ở Bước 3 |
+| **1.0.0** | Bản phát hành **đầu tiên** |
+| 1.0.**1** | Sửa lỗi nhỏ |
+| 1.**1**.0 | Thêm tính năng mới |
+| **2**.0.0 | Thay đổi lớn |
 
-4. Bấm **Deploy**. Xong, lấy địa chỉ web thật, cập nhật lại `APP_URL` (nếu khác) và **Redirect URI** ở Bước 2, rồi **Redeploy**.
+Danh sách thay đổi của từng bản nằm trong file `CHANGELOG.md`.
 
-## Bước 5. Bật lịch tự đăng bài hẹn giờ
+**Cập nhật tự động:**
+- Phần mềm tự kiểm tra bản mới khi mở và mỗi 4 giờ.
+- Khi có bản mới, phần mềm tự tải về rồi hỏi **Cập nhật ngay / Để sau**.
+  - *Cập nhật ngay*: phần mềm khởi động lại với bản mới.
+  - *Để sau*: bản mới được cài khi bạn thoát phần mềm.
+- Muốn kiểm tra ngay: menu **Trợ giúp → Kiểm tra cập nhật**.
+- **Dữ liệu (bài đăng, tài khoản, khoá) được giữ nguyên khi cập nhật.**
 
-Trong Supabase → **SQL Editor**, chạy (thay địa chỉ app và CRON_SECRET):
+### Dành cho người phát hành bản mới
+1. Vào repo GitHub → tab **Actions** → **Phát hành phần mềm Windows** → **Run workflow**.
+2. Nhập số phiên bản. Lần đầu là `1.0.0`; các lần sau phải **lớn hơn** bản trước (`1.0.1`, `1.1.0`…).
+3. Bấm **Run workflow**, chờ khoảng 10 phút. Bản mới xuất hiện ở tab **Releases**, và mọi máy đang cài sẽ tự nhận cập nhật.
 
-```sql
-create extension if not exists pg_cron;
-create extension if not exists pg_net;
+---
 
-select cron.schedule('dang-bai-hen-gio', '*/5 * * * *', $$
-  select net.http_get(
-    url := 'https://TEN-APP.vercel.app/api/cron/publish',
-    headers := jsonb_build_object('Authorization', 'Bearer CRON_SECRET_CUA_BAN')
-  );
-$$);
-```
+## 9. Sao lưu dữ liệu
 
-Cứ 5 phút, app kiểm tra và đăng các bài đến giờ hẹn.
+- Menu **Tệp → Sao lưu dữ liệu...** → chọn nơi lưu (nên lưu vào USB hoặc Google Drive). Mỗi tuần nên sao lưu 1 lần.
+- Dữ liệu nằm trong thư mục mở bằng **Tệp → Mở thư mục dữ liệu**. Gỡ cài đặt phần mềm **không xoá** thư mục này.
+- Muốn khôi phục từ bản sao lưu: liên hệ người hỗ trợ kỹ thuật.
 
-## Bước 6. Sử dụng
+---
 
-1. Mở địa chỉ app → tạo **tài khoản quản trị** (chỉ hiện lần đầu).
-2. **Kết nối Google** → đăng nhập tài khoản quản lý địa điểm → Cho phép. App tự lấy danh sách địa điểm.
-3. **Nhân viên** → tạo tài khoản và tick các địa điểm họ được đăng. Gửi email + mật khẩu cho nhân viên.
-4. **Cài đặt** → bật "phải duyệt" nếu muốn kiểm soát bài trước khi lên Google; điền link website mặc định.
-5. **+ Tạo bài** → chọn địa điểm → tự viết hoặc bấm *AI viết bài* → ảnh, nút bấm → Đăng ngay / Hẹn giờ.
+## 10. Lỗi thường gặp
 
-## Bước 7. Phần mềm cài trên máy Windows (tự cập nhật)
-
-Sau khi app đã chạy trên Vercel (Bước 4), bạn có thể phát file cài `.exe` cho mình và nhân viên.
-Phần mềm mở đúng app trên máy chủ chung, nên mọi người dùng chung dữ liệu và kết nối Google.
-
-**Làm 1 lần:**
-1. Repo GitHub (Bước 4) để chế độ **Public**, để phần mềm tải được bản cập nhật mà không cần mật khẩu. Code không chứa mật khẩu nào, vì mọi khoá bí mật đều nằm trong Vercel.
-2. Trên GitHub, vào repo → **Settings → Secrets and variables → Actions → tab Variables → New repository variable**:
-   - Name: `APP_URL`
-   - Value: địa chỉ app, VD `https://dang-bai-maps.vercel.app`
-
-**Tạo file cài đặt / phát hành bản mới:**
-1. Repo → tab **Actions** → **Phát hành phần mềm Windows** → **Run workflow**.
-2. Nhập số phiên bản: lần đầu `1.0.0`, lần sau tăng dần (`1.0.1`, `1.0.2`...) → **Run workflow**.
-3. Khoảng 5–10 phút sau, vào tab **Releases** sẽ có file `DangBaiMaps-Setup-x.y.z.exe`.
-
-**Cài cho mỗi máy:**
-1. Tải file `.exe` ở trang Releases: `https://github.com/TEN-BAN/TEN-REPO/releases/latest`
-2. Mở file. Lần đầu Windows có thể báo *"Windows đã bảo vệ PC của bạn"* vì phần mềm chưa mua chữ ký số. Bấm **Thông tin thêm → Vẫn chạy**.
-3. Phần mềm tự cài và tạo biểu tượng **Đăng bài Maps** trên màn hình. Đăng nhập bằng tài khoản app (không phải tài khoản Google).
-
-**Cập nhật:**
-- **Tính năng, giao diện, sửa lỗi:** chỉ cần cập nhật code trên Vercel. Mọi máy nhận bản mới **ngay lập tức**, không phải cài lại.
-- **Bản thân phần mềm** (ít khi cần): phát hành bản mới như trên. Phần mềm tự kiểm tra mỗi 4 giờ, tự tải và hỏi "Cập nhật ngay / Để sau". Cũng có thể bấm menu **Trợ giúp → Kiểm tra cập nhật**.
-
-**Lưu ý:** bước **Kết nối Google** (chỉ làm 1 lần) phải làm trên trình duyệt Chrome/Edge, vì Google không cho đăng nhập bên trong phần mềm. Bấm nút này trong phần mềm sẽ tự mở trình duyệt.
-
-## Lưu ý để không bị Google khoá hồ sơ
-
-- Không đăng y hệt một nội dung cho nhiều địa điểm; dùng *Viết riêng cho từng địa điểm* hoặc AI.
-- Dùng ảnh thật của xưởng, sản phẩm. Ảnh JPG/PNG, tối thiểu 250×250 px, 10 KB.
-- Không chèn số điện thoại hay đường link vào nội dung bài, Google hay từ chối. Dùng nút bấm thay thế.
-- Đều đặn 2–3 bài/tuần mỗi địa điểm tốt hơn đăng dồn nhiều bài một lúc.
-- Tên doanh nghiệp trên Google nên đúng tên trên biển hiệu, không nhồi từ khoá.
-
-## Lỗi thường gặp
-
-| Thông báo | Cách xử lý |
+| Thông báo / tình huống | Cách xử lý |
 |---|---|
-| `quota`, `PERMISSION_DENIED`, `has not been used in project` | Chưa được duyệt API (Bước 1) hoặc chưa bật đủ 3 API (Bước 2). |
-| `redirect_uri_mismatch` | Redirect URI ở Bước 2 phải đúng y `APP_URL` + `/api/google/callback`. |
-| "Google không trả refresh token" | Vào https://myaccount.google.com/permissions gỡ quyền app rồi kết nối lại. |
-| Kết nối tự mất sau 7 ngày | OAuth consent screen còn ở chế độ *Testing*: bấm *Publish app*. |
-| Bài lỗi "invalid argument" | Thường do ảnh không tải được (link không công khai) hoặc nội dung chứa link/số điện thoại. |
-
-## Chạy thử trên máy (cho lập trình viên)
-
-```bash
-npm install
-cp .env.example .env.local   # điền giá trị
-npm run dev
-```
+| "Windows đã bảo vệ PC của bạn" khi cài | Bấm **Thông tin thêm → Vẫn chạy**. |
+| Lỗi có chữ `quota`, `PERMISSION_DENIED`, `has not been used` | Google chưa duyệt quyền API (mục 3.2), hoặc chưa bật đủ 3 API (mục 3.3). |
+| "Chưa nhập Google Client ID" | Làm lại mục 3.6. |
+| Kết nối Google tự mất sau 7 ngày | Chưa bấm **Xuất bản ứng dụng** ở mục 3.4. |
+| "Google không trả refresh token" | Vào https://myaccount.google.com/permissions, gỡ quyền *Đăng bài Maps*, rồi kết nối lại. |
+| Bài báo lỗi "invalid argument" | Link ảnh không mở được công khai, hoặc nội dung có số điện thoại/link. |
+| Bài hẹn giờ không đăng | Máy tắt hoặc phần mềm đã bị thoát hẳn. Mở phần mềm lên, bài quá hạn sẽ được đăng ngay. |
+| Quên mật khẩu nhân viên | Tài khoản quản trị vào **Nhân viên** → *Đổi mật khẩu*. |
+| Phần mềm báo không khởi động được | Gửi file nhật ký `logs/server.log` trong thư mục dữ liệu cho người hỗ trợ. |

@@ -1,13 +1,14 @@
 # Build file cài đặt Windows (.exe) và phát hành bản cập nhật tự động.
-# Cách dùng: GitHub > Actions > "Phát hành phần mềm Windows" > Run workflow > nhập số phiên bản (vd 1.0.1)
+# Cách dùng: GitHub > Actions > "Phát hành phần mềm Windows" > Run workflow > nhập số phiên bản.
 name: Phát hành phần mềm Windows
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Số phiên bản mới (lớn hơn bản trước, vd 1.0.1)"
+        description: "Số phiên bản (lần đầu 1.0.0; sau đó tăng dần: 1.0.1, 1.1.0...)"
         required: true
+        default: "1.0.0"
 
 permissions:
   contents: write
@@ -15,9 +16,6 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
 
@@ -25,20 +23,34 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: desktop/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
 
-      - run: npm ci
+      - name: Kiểm tra số phiên bản
+        shell: bash
+        run: |
+          [[ "${{ inputs.version }}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Số phiên bản phải có dạng 1.2.3"; exit 1; }
 
-      - name: Ghi địa chỉ máy chủ và số phiên bản
+      - name: Build giao diện (Next.js)
         shell: bash
         env:
-          SERVER_URL: ${{ vars.APP_URL }}
-          VERSION: ${{ inputs.version }}
+          NEXT_OUTPUT: standalone
+          NEXT_TELEMETRY_DISABLED: "1"
         run: |
-          echo "{ \"serverUrl\": \"$SERVER_URL\" }" > app-config.json
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npm ci
+          npx next build
+
+      - name: Chuẩn bị phần mềm
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm ci
+          node prepare-server.js
+          npm version "${{ inputs.version }}" --no-git-tag-version --allow-same-version
 
       - name: Build và phát hành lên GitHub Releases
+        working-directory: desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >

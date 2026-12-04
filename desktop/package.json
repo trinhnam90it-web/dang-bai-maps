@@ -8,10 +8,13 @@
   "private": true,
   "scripts": {
     "start": "electron .",
+    "prepare": "node prepare-server.js",
     "dist": "electron-builder --win --publish never",
     "release": "electron-builder --win --publish always"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
     "electron-updater": "^6.8.11"
   },
   "devDependencies": {
@@ -23,10 +26,24 @@
     "productName": "Đăng bài Maps",
     "executableName": "DangBaiMaps",
     "artifactName": "DangBaiMaps-Setup-${version}.${ext}",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "setup.html", "offline.html", "app-config.json", "build/icon.png"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "build/icon.png",
+      "node_modules/**/*"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.ico",
       "signAndEditExecutable": true
     },
@@ -38,6 +55,26 @@
       "shortcutName": "Đăng bài Maps",
       "deleteAppDataOnUninstall": false
     },
-    "publish": [{ "provider": "github", "releaseType": "release" }]
+    "publish": {
+      "provider": "github",
+      "releaseType": "release"
+    },
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          ".next/**/*"
+        ]
+      },
+      {
+        "from": "schema.sql",
+        "to": "schema.sql"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/@electric-sql/**"
+    ]
   }
 }

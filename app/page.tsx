@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { CTA_LABEL, fmtTime, STATUS_LABEL } from "@/lib/format";
@@ -28,10 +29,16 @@ interface Row {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ msg?: string; err?: string; status?: string }>;
+  searchParams: Promise<{ msg?: string; err?: string; status?: string; code?: string; state?: string; error?: string }>;
 }) {
-  const user = await requireUser();
   const sp = await searchParams;
+  // Google quay về trang gốc (bản cài trên máy) -> chuyển sang xử lý kết nối
+  if (sp.state && (sp.code || sp.error)) {
+    const q = new URLSearchParams();
+    for (const k of ["code", "state", "error"] as const) if (sp[k]) q.set(k, sp[k]!);
+    redirect(`/api/google/callback?${q}`);
+  }
+  const user = await requireUser();
   const status = sp.status && STATUS_LABEL[sp.status] ? sp.status : null;
   const mineOnly = user.role !== "admin";
 

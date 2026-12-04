@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { getConfig } from "./config";
 
 export interface AiLocation {
   id: number;
@@ -37,13 +38,12 @@ Quy tắc cho mỗi bài:
 - Không chèn đường link (Google có thể từ chối bài có link trong nội dung; link đặt ở nút bấm riêng).
 - Không dùng hashtag quá 3 cái; có thể dùng vài emoji vừa phải.`;
 
-let client: Anthropic | null = null;
+let client: { key: string; c: Anthropic } | null = null;
 
 export async function generatePosts(req: AiRequest): Promise<{ location_id: number; summary: string }[]> {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error("Chưa cấu hình ANTHROPIC_API_KEY nên chưa dùng được AI viết bài.");
-  }
-  client ??= new Anthropic();
+  const apiKey = await getConfig("ANTHROPIC_API_KEY");
+  if (!apiKey) throw new Error("Chưa nhập khoá AI (Cài đặt) nên chưa dùng được AI viết bài.");
+  if (client?.key !== apiKey) client = { key: apiKey, c: new Anthropic({ apiKey }) };
 
   const locList = req.locations
     .map((l) => `- location_id ${l.id}: "${l.title}"${l.address ? `, địa chỉ: ${l.address}` : ""}`)
@@ -59,7 +59,7 @@ ${locList}
 Trả về đúng một bài cho mỗi location_id ở trên.`;
 
   // fallbacks: nếu model chính từ chối, API tự chạy lại bằng model dự phòng
-  const response = await client.beta.messages.parse({
+  const response = await client.c.beta.messages.parse({
     model: process.env.CLAUDE_MODEL || "claude-opus-5-5",
     max_tokens: 16000,
     betas: ["server-side-fallback-2026-07-01"],

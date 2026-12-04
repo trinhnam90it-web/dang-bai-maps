@@ -1,5 +1,7 @@
+import { randomBytes } from "node:crypto";
+import { getConfig } from "./config";
 import { decrypt, encrypt } from "./crypto";
-import { sql } from "./db";
+import { getSetting, setSetting, sql } from "./db";
 
 export const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/business.manage",
@@ -16,19 +18,44 @@ function gurl(host: string, path: string): string {
   return mock ? `${mock.replace(/\/$/, "")}/${host}${path}` : `https://${host}${path}`;
 }
 
-function clientId() {
-  const v = process.env.GOOGLE_CLIENT_ID;
-  if (!v) throw new Error("Thiếu GOOGLE_CLIENT_ID");
+async function clientId() {
+  const v = await getConfig("GOOGLE_CLIENT_ID");
+  if (!v) throw new Error("Chưa nhập Google Client ID (Cài đặt).");
   return v;
 }
-function clientSecret() {
-  const v = process.env.GOOGLE_CLIENT_SECRET;
-  if (!v) throw new Error("Thiếu GOOGLE_CLIENT_SECRET");
+async function clientSecret() {
+  const v = await getConfig("GOOGLE_CLIENT_SECRET");
+  if (!v) throw new Error("Chưa nhập Google Client Secret (Cài đặt).");
   return v;
+}
+
+export async function googleConfigured() {
+  return Boolean((await getConfig("GOOGLE_CLIENT_ID")) && (await getConfig("GOOGLE_CLIENT_SECRET")));
+}
+
+/** Tạo mã state lưu phía máy chủ (hết hạn sau 15 phút) để chống giả mạo callback. */
+export async function newOAuthState(): Promise<string> {
+  const state = randomBytes(16).toString("hex");
+  await setSetting("oauth_state", JSON.stringify({ state, exp: Date.now() + 15 * 60 * 1000 }));
+  return state;
+}
+
+export async function consumeOAuthState(state: string | null): Promise<boolean> {
+  const raw = await getSetting("oauth_state", "");
+  await setSetting("oauth_state", "");
+  if (!raw || !state) return false;
+  try {
+    const v = JSON.parse(raw);
+    return v.state === state && v.exp > Date.now();
+  } catch {
+    return false;
+  }
 }
 export function redirectUri() {
   const app = process.env.APP_URL;
   if (!app) throw new Error("Thiếu APP_URL");
+  // Bản cài trên máy dùng kiểu "Desktop app" của Google: chuyển hướng về trang gốc
+  if (process.env.OAUTH_LOOPBACK === "1") return `${app.replace(/\/$/, "")}/`;
   return `${app.replace(/\/$/, "")}/api/google/callback`;
 }
 
@@ -49,9 +76,9 @@ async function readError(res: Response): Promise<GoogleApiError> {
   return new GoogleApiError(res.status, msg);
 }
 
-export function buildAuthUrl(state: string): string {
+export async function buildAuthUrl(state: string): Promise<string> {
   const params = new URLSearchParams({
-    client_id: clientId(),
+    client_id: await clientId(),
     redirect_uri: redirectUri(),
     response_type: "code",
     scope: GOOGLE_SCOPES.join(" "),
@@ -73,7 +100,7 @@ async function tokenRequest(body: Record<string, string>): Promise<TokenResponse
   const res = await fetch(gurl("oauth2.googleapis.com", "/token"), {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: clientId(), client_secret: clientSecret(), ...body }),
+    body: new URLSearchParams({ client_id: await clientId(), client_secret: await clientSecret(), ...body }),
     cache: "no-store",
   });
   if (!res.ok) throw await readError(res);

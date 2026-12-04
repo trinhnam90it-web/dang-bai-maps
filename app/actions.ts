@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import {
   allowedLocationIds, createSession, destroySession, requireAdmin, requireUser,
 } from "@/lib/auth";
+import { CONFIG_KEYS, isFromEnv, setConfig } from "@/lib/config";
 import { getSetting, setSetting, sql } from "@/lib/db";
 import { CTA_TYPES, deleteLocalPost, disconnectGoogle, syncLocations } from "@/lib/google";
 import { publishNow } from "@/lib/publish";
@@ -266,4 +267,16 @@ export async function saveSettingsAction(fd: FormData) {
   await setSetting("require_approval", fd.get("require_approval") ? "1" : "0");
   await setSetting("default_cta_url", str(fd, "default_cta_url"));
   redirect(`/admin/settings?msg=${encodeURIComponent("Đã lưu cài đặt.")}`);
+}
+
+/** Lưu khoá Google / AI. Ô để trống thì giữ nguyên khoá cũ; tick "xoá" để xoá. */
+export async function saveKeysAction(fd: FormData) {
+  await requireAdmin();
+  for (const key of CONFIG_KEYS) {
+    if (isFromEnv(key)) continue;
+    const v = str(fd, key);
+    if (fd.get(`clear_${key}`)) await setConfig(key, "");
+    else if (v) await setConfig(key, v);
+  }
+  redirect(`/admin/settings?msg=${encodeURIComponent("Đã lưu khoá.")}`);
 }

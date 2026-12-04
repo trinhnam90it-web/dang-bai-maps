@@ -1,11 +1,14 @@
-# Phần mềm Windows "Đăng bài Maps"
+# Phần mềm Windows "Đăng bài Maps" (bản cài độc lập)
 
-Vỏ phần mềm (Electron) mở web app trên máy chủ chung và tự cập nhật qua GitHub Releases.
+Electron chạy cùng lúc:
+- **PGlite** (Postgres nhúng) lưu dữ liệu trong thư mục người dùng (`%APPDATA%/Đăng bài Maps/database`)
+- **Máy chủ Next.js** (bản standalone) ở `http://127.0.0.1:47821`
+- Bộ hẹn giờ gọi `/api/cron/publish` mỗi phút; tự cập nhật qua GitHub Releases
 
-- `main.js`: cửa sổ chính, menu, tự cập nhật
-- `setup.html`: màn hình nhập địa chỉ máy chủ (khi chưa cài sẵn)
-- `offline.html`: màn hình khi mất kết nối
-- `app-config.json`: địa chỉ máy chủ cài sẵn; khi phát hành, GitHub Actions ghi đè bằng biến `APP_URL` của repo
-
-Chạy thử: `npm install` rồi `npm start`.
+Build thử trên máy:
+```bash
+# ở thư mục gốc
+NEXT_OUTPUT=standalone npx next build
+cd desktop && npm install && node prepare-server.js && npm start
+```
 Phát hành: GitHub > Actions > "Phát hành phần mềm Windows" > Run workflow.

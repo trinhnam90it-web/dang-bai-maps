@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { sql, type LocationRow } from "@/lib/db";
 import { fmtTime } from "@/lib/format";
-import { getConnection } from "@/lib/google";
+import { getConnection, googleConfigured } from "@/lib/google";
 import { disconnectGoogleAction, syncLocationsAction, toggleLocationAction } from "../../actions";
 import ConfirmButton from "../../confirm-button";
 import Nav from "../../nav";
@@ -15,7 +15,7 @@ export default async function GooglePage({
   const sp = await searchParams;
   const conn = await getConnection();
   const locations = await sql<LocationRow[]>`select * from locations order by title`;
-  const configured = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  const configured = await googleConfigured();
 
   return (
     <>
@@ -27,7 +27,7 @@ export default async function GooglePage({
 
         <div className="card">
           {!configured ? (
-            <div className="alert err">Chưa cấu hình GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET. Xem file HUONG-DAN.md.</div>
+            <div className="alert err">Chưa nhập Google Client ID / Client Secret. Vào <a href="/admin/settings">Cài đặt</a> để nhập (xem file hướng dẫn).</div>
           ) : conn ? (
             <>
               <p>✅ Đã kết nối với <strong>{conn.google_email ?? "tài khoản Google"}</strong> (lúc {fmtTime(conn.updated_at)}).</p>

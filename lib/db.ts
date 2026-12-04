@@ -9,7 +9,7 @@ function createClient() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("Thiếu biến môi trường DATABASE_URL");
   // prepare: false để chạy được qua Supabase pooler (transaction mode)
-  return postgres(url, { prepare: false, max: 5 });
+  return postgres(url, { prepare: false, max: Number(process.env.DB_MAX_CONNECTIONS) || 5 });
 }
 
 type Sql = ReturnType<typeof postgres>;
