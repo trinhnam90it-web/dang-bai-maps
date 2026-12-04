@@ -30,4 +30,8 @@ require("./server.js");
 // Không mang file cấu hình máy phát triển vào bản cài
 for (const f of [".env", ".env.local"]) fs.rmSync(path.join(out, f), { force: true });
 fs.copyFileSync(path.join(root, "db", "schema.sql"), path.join(__dirname, "schema.sql"));
+// Tài liệu hướng dẫn (HTML) đi kèm phần mềm
+const docs = path.join(__dirname, "huong-dan");
+fs.rmSync(docs, { recursive: true, force: true });
+fs.cpSync(path.join(root, "huong-dan"), docs, { recursive: true });
 console.log("Đã chuẩn bị server tại", out);

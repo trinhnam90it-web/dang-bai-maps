@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng phần mềm Đăng bài Maps (dành cho người mới) – Đăng bài Maps</title>
+<style>
+:root{--brand:#1a73e8;--text:#1f2328;--muted:#5f6368;--line:#e3e6ea;--bg:#f6f7f9;--code:#f1f3f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 18px;padding:10px 24px;min-height:60px;flex-wrap:wrap}
+header .brand{font-weight:700;font-size:17px;margin-right:12px;color:var(--text);text-decoration:none}
+header a{color:var(--brand);text-decoration:none;font-size:15px}
+header a.active{font-weight:700;color:var(--text)}
+header .spacer{flex:1}
+header button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:24px}
+nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px}
+nav.toc .t{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 10px 6px}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+nav.toc a:hover{background:#eef3fd}
+nav.toc a.on{background:#e8f0fe;color:var(--brand);font-weight:600}
+article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 40px 40px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+h1 .anchor,h2 .anchor,h3 .anchor{display:none}
+h2:hover .anchor,h3:hover .anchor{display:inline;margin-left:-1em;padding-right:.25em;color:#c0c4c9;text-decoration:none;position:absolute;transform:translateX(-4px)}
+a{color:var(--brand)}
+code{background:var(--code);padding:.12em .4em;border-radius:5px;font-size:.92em;font-family:Consolas,"SFMono-Regular",monospace;word-break:break-word}
+pre{background:#1f2328;color:#e6edf3;padding:14px 16px;border-radius:10px;overflow:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:16px 0;padding:10px 16px;background:#fef7e0;border-left:4px solid #f9ab00;border-radius:8px}
+blockquote p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#f8f9fa}
+li{margin:4px 0}
+hr{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+@media (max-width:900px){header{position:static;padding:10px 14px}header .spacer{display:none}html{scroll-padding-top:10px}nav.toc{top:0}.wrap{grid-template-columns:1fr;padding:12px}nav.toc{position:static;max-height:none}article{padding:20px}}
+@media print{header,nav.toc,footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">📍 Đăng bài Maps</a>
+  <a href="index.html" class="active">Hướng dẫn sử dụng</a><a href="lich-su-phien-ban.html">Lịch sử phiên bản</a><a href="chay-tren-may-chu.html">Chạy trên máy chủ (nâng cao)</a>
+  <span class="spacer"></span>
+  <button onclick="print()">🖨 In / Lưu PDF</button>
+</header>
+<div class="wrap">
+<nav class="toc"><div class="t">Nội dung</div><a href="#1-tải-và-cài-đặt-phần-mềm">1. Tải và cài đặt phần mềm</a><a href="#2-mở-lần-đầu--tạo-tài-khoản-quản-trị">2. Mở lần đầu – tạo tài khoản quản trị</a><a href="#3-lấy-khoá-google-làm-1-lần">3. Lấy khoá Google (làm 1 lần)</a><a href="#4-kết-nối-google-maps">4. Kết nối Google Maps</a><a href="#5-đăng-bài-hằng-ngày">5. Đăng bài hằng ngày</a><a href="#6-khoá-ai-viết-bài-không-bắt-buộc">6. Khoá AI viết bài (không bắt buộc)</a><a href="#7-thêm-nhân-viên">7. Thêm nhân viên</a><a href="#8-phiên-bản-và-cập-nhật">8. Phiên bản và cập nhật</a><a href="#9-sao-lưu-dữ-liệu">9. Sao lưu dữ liệu</a><a href="#10-lỗi-thường-gặp">10. Lỗi thường gặp</a></nav>
+<article>
+<h1 id="hướng-dẫn-sử-dụng-phần-mềm-đăng-bài-maps-dành-cho-người-mới"><a class="anchor" href="#hướng-dẫn-sử-dụng-phần-mềm-đăng-bài-maps-dành-cho-người-mới">#</a>Hướng dẫn sử dụng phần mềm &quot;Đăng bài Maps&quot; (dành cho người mới)</h1>
+<p>Phần mềm giúp bạn đăng bài lên các địa điểm doanh nghiệp trên <strong>Google Maps</strong> (Google Business Profile) ngay trên máy tính Windows: tự viết hoặc nhờ AI viết, đăng nhiều địa điểm cùng lúc, hẹn giờ đăng.</p>
+<blockquote>
+<p>Đọc lần lượt từ trên xuống. Phần 1–4 làm <strong>một lần duy nhất</strong>. Hằng ngày bạn chỉ cần Phần 5.</p>
+<p>Trong phần mềm, bấm <strong>F1</strong> (hoặc menu <strong>Trợ giúp → Hướng dẫn sử dụng</strong>) để mở lại tài liệu này bằng trình duyệt.</p>
+</blockquote>
+<p><strong>Mục lục</strong></p>
+<ol>
+<li><a href="#1-tải-và-cài-đặt-phần-mềm">Tải và cài đặt phần mềm</a></li>
+<li><a href="#2-mở-lần-đầu--tạo-tài-khoản-quản-trị">Mở lần đầu – tạo tài khoản quản trị</a></li>
+<li><a href="#3-lấy-khoá-google-làm-1-lần">Lấy khoá Google (làm 1 lần)</a></li>
+<li><a href="#4-kết-nối-google-maps">Kết nối Google Maps</a></li>
+<li><a href="#5-đăng-bài-hằng-ngày">Đăng bài hằng ngày</a></li>
+<li><a href="#6-khoá-ai-viết-bài-không-bắt-buộc">Khoá AI viết bài (không bắt buộc)</a></li>
+<li><a href="#7-thêm-nhân-viên">Thêm nhân viên</a></li>
+<li><a href="#8-phiên-bản-và-cập-nhật">Phiên bản và cập nhật</a></li>
+<li><a href="#9-sao-lưu-dữ-liệu">Sao lưu dữ liệu</a></li>
+<li><a href="#10-lỗi-thường-gặp">Lỗi thường gặp</a></li>
+</ol>
+<hr>
+<h2 id="1-tải-và-cài-đặt-phần-mềm"><a class="anchor" href="#1-tải-và-cài-đặt-phần-mềm">#</a>1. Tải và cài đặt phần mềm</h2>
+<ol>
+<li>Mở trang tải phần mềm: <code>https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases/latest</code>
+(thay bằng tên tài khoản và repo GitHub của bạn).</li>
+<li>Ở mục <strong>Assets</strong>, bấm file <strong><code>DangBaiMaps-Setup-1.0.0.exe</code></strong> để tải về.</li>
+<li>Mở file vừa tải.<ul>
+<li>Nếu Windows hiện <strong>&quot;Windows đã bảo vệ PC của bạn&quot;</strong>, bấm <strong>Thông tin thêm</strong> → <strong>Vẫn chạy</strong>.
+Thông báo này xuất hiện vì phần mềm chưa mua chữ ký số, không phải virus.</li>
+</ul>
+</li>
+<li>Phần mềm tự cài trong vài giây, sau đó có biểu tượng <strong>Đăng bài Maps</strong> trên màn hình (Desktop).</li>
+</ol>
+<p><strong>Yêu cầu:</strong> Windows 10 hoặc 11 (64-bit), có Internet.</p>
+<hr>
+<h2 id="2-mở-lần-đầu--tạo-tài-khoản-quản-trị"><a class="anchor" href="#2-mở-lần-đầu--tạo-tài-khoản-quản-trị">#</a>2. Mở lần đầu – tạo tài khoản quản trị</h2>
+<ol>
+<li>Bấm đúp biểu tượng <strong>Đăng bài Maps</strong>.</li>
+<li>Màn hình <strong>Thiết lập lần đầu</strong> hiện ra. Nhập tên, email và mật khẩu (tối thiểu 8 ký tự).
+Đây là tài khoản của <strong>phần mềm</strong>, không phải tài khoản Google. Hãy ghi lại mật khẩu.</li>
+<li>Bấm <strong>Tạo tài khoản quản trị</strong>.</li>
+</ol>
+<hr>
+<h2 id="3-lấy-khoá-google-làm-1-lần"><a class="anchor" href="#3-lấy-khoá-google-làm-1-lần">#</a>3. Lấy khoá Google (làm 1 lần)</h2>
+<p>Google bắt buộc mỗi phần mềm phải có &quot;khoá&quot; riêng mới được đăng bài lên Maps. Bạn tự tạo khoá này <strong>miễn phí</strong>.</p>
+<blockquote>
+<p><strong>Quan trọng:</strong> dùng đúng tài khoản Google <strong>đang quản lý các địa điểm</strong> trên Google Maps cho mọi bước dưới đây.</p>
+</blockquote>
+<h3 id="31-tạo-dự-án"><a class="anchor" href="#31-tạo-dự-án">#</a>3.1. Tạo dự án</h3>
+<ol>
+<li>Vào <a href="https://console.cloud.google.com" target="_blank" rel="noreferrer">https://console.cloud.google.com</a> và đăng nhập.</li>
+<li>Bấm ô chọn dự án ở góc trên bên trái → <strong>Dự án mới (New Project)</strong>.</li>
+<li>Đặt tên, ví dụ <code>dang-bai-maps</code> → <strong>Tạo (Create)</strong>. Chờ vài giây rồi chọn dự án vừa tạo.</li>
+</ol>
+<h3 id="32-xin-quyền-dùng-google-business-profile-api-phải-chờ-google-duyệt"><a class="anchor" href="#32-xin-quyền-dùng-google-business-profile-api-phải-chờ-google-duyệt">#</a>3.2. Xin quyền dùng Google Business Profile API (phải chờ Google duyệt)</h3>
+<ol>
+<li>Ở trang chủ dự án, ghi lại <strong>Project number</strong> (một dãy số).</li>
+<li>Vào <a href="https://developers.google.com/my-business/content/prereqs" target="_blank" rel="noreferrer">https://developers.google.com/my-business/content/prereqs</a>, tìm và bấm vào <strong>form liên hệ GBP API (GBP API contact form)</strong>.</li>
+<li>Chọn <strong>Application for Basic API Access</strong> và điền:<ul>
+<li>Email: email Google của bạn</li>
+<li>Project number: dãy số ở bước 1</li>
+<li>Mô tả mục đích: <em>&quot;Phần mềm nội bộ để đăng bài cho các địa điểm doanh nghiệp của tôi&quot;</em></li>
+</ul>
+</li>
+<li>Gửi đi. Google sẽ trả lời qua email, thường sau <strong>vài ngày đến 2 tuần</strong>.
+<strong>Trước khi được duyệt, phần mềm sẽ báo lỗi khi kết nối. Điều này là bình thường.</strong> Bạn cứ làm tiếp các bước sau.</li>
+</ol>
+<h3 id="33-bật-3-api"><a class="anchor" href="#33-bật-3-api">#</a>3.3. Bật 3 API</h3>
+<ol>
+<li>Trên thanh tìm kiếm của Google Cloud, gõ lần lượt từng tên dưới đây, bấm vào kết quả rồi bấm <strong>Bật (Enable)</strong>:<ul>
+<li><strong>My Business Account Management API</strong></li>
+<li><strong>My Business Business Information API</strong></li>
+<li><strong>Google My Business API</strong></li>
+</ul>
+</li>
+</ol>
+<h3 id="34-khai-báo-màn-hình-đồng-ý"><a class="anchor" href="#34-khai-báo-màn-hình-đồng-ý">#</a>3.4. Khai báo màn hình đồng ý</h3>
+<ol>
+<li>Tìm <strong>Google Auth Platform</strong> (hoặc <strong>OAuth consent screen</strong>) → <strong>Bắt đầu (Get started)</strong>.</li>
+<li>Tên ứng dụng: <code>Đăng bài Maps</code>; email hỗ trợ: email của bạn.</li>
+<li>Đối tượng (Audience): chọn <strong>Bên ngoài (External)</strong>.</li>
+<li>Thông tin liên hệ: email của bạn → đồng ý điều khoản → <strong>Tạo</strong>.</li>
+<li>Vào mục <strong>Đối tượng (Audience)</strong> → bấm <strong>Xuất bản ứng dụng (Publish app)</strong> → <strong>Xác nhận</strong>.
+Nếu bỏ qua bước này, kết nối Google sẽ tự mất sau 7 ngày.</li>
+</ol>
+<h3 id="35-tạo-khoá-client-id-và-client-secret"><a class="anchor" href="#35-tạo-khoá-client-id-và-client-secret">#</a>3.5. Tạo khoá (Client ID và Client Secret)</h3>
+<ol>
+<li>Vào mục <strong>Ứng dụng khách (Clients)</strong> → <strong>Tạo ứng dụng khách (Create client)</strong>.</li>
+<li>Loại ứng dụng (Application type): chọn <strong>Ứng dụng dành cho máy tính (Desktop app)</strong>.</li>
+<li>Tên: <code>Đăng bài Maps</code> → <strong>Tạo</strong>.</li>
+<li>Màn hình hiện <strong>Client ID</strong> và <strong>Client secret</strong>. Bấm <strong>Tải JSON xuống</strong> để lưu lại, hoặc sao chép từng mã.</li>
+</ol>
+<h3 id="36-nhập-khoá-vào-phần-mềm"><a class="anchor" href="#36-nhập-khoá-vào-phần-mềm">#</a>3.6. Nhập khoá vào phần mềm</h3>
+<ol>
+<li>Trong phần mềm, bấm <strong>Cài đặt</strong> trên thanh menu.</li>
+<li>Dán <strong>Client ID</strong> vào ô <em>Google Client ID</em>, dán <strong>Client secret</strong> vào ô <em>Google Client Secret</em>.</li>
+<li>Bấm <strong>Lưu khoá</strong>.</li>
+</ol>
+<hr>
+<h2 id="4-kết-nối-google-maps"><a class="anchor" href="#4-kết-nối-google-maps">#</a>4. Kết nối Google Maps</h2>
+<blockquote>
+<p>Chỉ làm được sau khi Google đã duyệt quyền API (mục 3.2).</p>
+</blockquote>
+<ol>
+<li>Bấm <strong>Kết nối Google</strong> trên thanh menu → bấm nút <strong>Kết nối Google</strong>.</li>
+<li>Trình duyệt (Chrome/Edge) tự mở. Đăng nhập tài khoản Google đang quản lý các địa điểm.</li>
+<li>Nếu Google báo <strong>&quot;Google chưa xác minh ứng dụng này&quot;</strong>, bấm <strong>Nâng cao</strong> → <strong>Đi tới Đăng bài Maps</strong>. Đây là ứng dụng của chính bạn.</li>
+<li>Tick chọn quyền rồi bấm <strong>Tiếp tục / Cho phép</strong>.</li>
+<li>Trình duyệt hiện <strong>&quot;✅ Kết nối Google thành công&quot;</strong>. Quay lại phần mềm: danh sách địa điểm tự hiện ra.</li>
+</ol>
+<hr>
+<h2 id="5-đăng-bài-hằng-ngày"><a class="anchor" href="#5-đăng-bài-hằng-ngày">#</a>5. Đăng bài hằng ngày</h2>
+<ol>
+<li>Bấm <strong>+ Tạo bài</strong>.</li>
+<li><strong>Chọn địa điểm:</strong> tick từng địa điểm, hoặc <strong>Chọn tất cả</strong>.</li>
+<li><strong>Nội dung</strong>, có 2 cách:<ul>
+<li><strong>Tự viết:</strong> gõ vào ô nội dung. Nếu đăng nhiều địa điểm, nên tick <strong>Viết riêng cho từng địa điểm</strong>.</li>
+<li><strong>Nhờ AI viết:</strong> nhập chủ đề, từ khoá, thông tin thêm → bấm <strong>AI viết bài</strong>. AI viết mỗi địa điểm một bài khác nhau, bạn đọc và sửa lại nếu cần.</li>
+</ul>
+</li>
+<li><strong>Ảnh:</strong> dán link ảnh bắt đầu bằng <code>https://</code> (ví dụ ảnh trên website của bạn). Ảnh phải là JPG/PNG, tối thiểu 250×250 điểm ảnh.</li>
+<li><strong>Nút bấm:</strong> <em>Gọi ngay</em> (dùng số điện thoại của địa điểm), hoặc <em>Tìm hiểu thêm</em>, <em>Đặt hàng</em>… kèm link website.</li>
+<li><strong>Thời gian:</strong> <em>Đăng ngay</em>, hoặc <em>Hẹn giờ</em> rồi chọn ngày giờ.</li>
+<li>Bấm <strong>Đăng</strong>. Kết quả hiện ở trang <strong>Bài đăng</strong>:<ul>
+<li><strong>Đã đăng</strong>: bấm <em>Xem trên Google</em> để kiểm tra.</li>
+<li><strong>Lỗi</strong>: đọc dòng báo lỗi màu đỏ, sửa rồi bấm <em>Thử lại</em>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Về bài hẹn giờ:</strong></p>
+<ul>
+<li>Bài chỉ tự đăng khi <strong>máy tính đang bật và phần mềm đang chạy</strong>.</li>
+<li>Bấm dấu ✕ đóng cửa sổ thì phần mềm <strong>vẫn chạy ngầm</strong> ở khay hệ thống (góc phải dưới, cạnh đồng hồ) và vẫn tự đăng. Muốn tắt hẳn: chuột phải biểu tượng ở khay → <strong>Thoát</strong>.</li>
+<li>Nên bật <strong>Khởi động cùng Windows</strong>: chuột phải biểu tượng ở khay → tick <strong>Khởi động cùng Windows</strong>.</li>
+<li>Nếu đã quá giờ hẹn mà máy đang tắt, bài sẽ được đăng ngay khi bạn mở lại phần mềm.</li>
+</ul>
+<p><strong>Mẹo SEO:</strong></p>
+<ul>
+<li>Mỗi địa điểm nên đăng 2–3 bài/tuần, đều đặn.</li>
+<li>Không đăng y hệt một nội dung cho nhiều địa điểm.</li>
+<li>Dùng ảnh thật của xưởng và sản phẩm.</li>
+<li>Không ghi số điện thoại hay link trong nội dung, vì Google hay từ chối. Hãy dùng nút bấm.</li>
+</ul>
+<hr>
+<h2 id="6-khoá-ai-viết-bài-không-bắt-buộc"><a class="anchor" href="#6-khoá-ai-viết-bài-không-bắt-buộc">#</a>6. Khoá AI viết bài (không bắt buộc)</h2>
+<ol>
+<li>Vào <a href="https://console.anthropic.com" target="_blank" rel="noreferrer">https://console.anthropic.com</a>, đăng ký tài khoản và nạp tiền (tối thiểu khoảng 5 USD, dùng được rất lâu: mỗi lần viết 5 bài chỉ tốn vài trăm đến 1–2 nghìn đồng).</li>
+<li>Vào <strong>API Keys</strong> → <strong>Create Key</strong> → sao chép khoá (bắt đầu bằng <code>sk-ant-</code>).</li>
+<li>Trong phần mềm: <strong>Cài đặt</strong> → dán vào ô <em>Khoá AI</em> → <strong>Lưu khoá</strong>.</li>
+<li>Từ giờ trang <strong>+ Tạo bài</strong> sẽ có ô <strong>✨ AI viết bài</strong>.</li>
+</ol>
+<hr>
+<h2 id="7-thêm-nhân-viên"><a class="anchor" href="#7-thêm-nhân-viên">#</a>7. Thêm nhân viên</h2>
+<p>Nhân viên dùng chung máy này nhưng đăng nhập bằng tài khoản riêng, không cần biết tài khoản Google của bạn.</p>
+<ol>
+<li>Bấm <strong>Nhân viên</strong> → nhập họ tên, email, mật khẩu → tick các địa điểm họ được đăng → <strong>Tạo tài khoản</strong>.</li>
+<li>Muốn kiểm duyệt bài của nhân viên: <strong>Cài đặt</strong> → tick <strong>Bài của nhân viên phải được duyệt</strong>.
+Bài chờ duyệt hiện ở trang <strong>Bài đăng</strong>, bạn bấm <strong>Duyệt</strong> hoặc <strong>Từ chối</strong>.</li>
+<li>Đổi người dùng: bấm <strong>Đăng xuất</strong> ở góc phải trên.</li>
+</ol>
+<blockquote>
+<p>Phần mềm chạy trên <strong>một máy</strong>. Nhân viên ở nơi khác (ví dụ Hà Nội) không dùng chung được dữ liệu với máy này.</p>
+</blockquote>
+<hr>
+<h2 id="8-phiên-bản-và-cập-nhật"><a class="anchor" href="#8-phiên-bản-và-cập-nhật">#</a>8. Phiên bản và cập nhật</h2>
+<p><strong>Xem phiên bản đang dùng:</strong> trên thanh tiêu đề cửa sổ (ví dụ <em>Đăng bài Maps 1.0.0</em>), hoặc menu <strong>Trợ giúp → Thông tin phiên bản</strong>.</p>
+<p><strong>Cách đánh số phiên bản <code>A.B.C</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ví dụ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.0.0</strong></td>
+<td>Bản phát hành <strong>đầu tiên</strong></td>
+</tr>
+<tr>
+<td>1.0.<strong>1</strong></td>
+<td>Sửa lỗi nhỏ</td>
+</tr>
+<tr>
+<td>1.<strong>1</strong>.0</td>
+<td>Thêm tính năng mới</td>
+</tr>
+<tr>
+<td><strong>2</strong>.0.0</td>
+<td>Thay đổi lớn</td>
+</tr>
+</tbody></table>
+<p>Danh sách thay đổi của từng bản nằm trong file <code>CHANGELOG.md</code>.</p>
+<p><strong>Cập nhật tự động:</strong></p>
+<ul>
+<li>Phần mềm tự kiểm tra bản mới khi mở và mỗi 4 giờ.</li>
+<li>Khi có bản mới, phần mềm tự tải về rồi hỏi <strong>Cập nhật ngay / Để sau</strong>.<ul>
+<li><em>Cập nhật ngay</em>: phần mềm khởi động lại với bản mới.</li>
+<li><em>Để sau</em>: bản mới được cài khi bạn thoát phần mềm.</li>
+</ul>
+</li>
+<li>Muốn kiểm tra ngay: menu <strong>Trợ giúp → Kiểm tra cập nhật</strong>.</li>
+<li><strong>Dữ liệu (bài đăng, tài khoản, khoá) được giữ nguyên khi cập nhật.</strong></li>
+</ul>
+<h3 id="dành-cho-người-phát-hành-bản-mới"><a class="anchor" href="#dành-cho-người-phát-hành-bản-mới">#</a>Dành cho người phát hành bản mới</h3>
+<ol>
+<li>Vào repo GitHub → tab <strong>Actions</strong> → <strong>Phát hành phần mềm Windows</strong> → <strong>Run workflow</strong>.</li>
+<li>Nhập số phiên bản. Lần đầu là <code>1.0.0</code>; các lần sau phải <strong>lớn hơn</strong> bản trước (<code>1.0.1</code>, <code>1.1.0</code>…).</li>
+<li>Bấm <strong>Run workflow</strong>, chờ khoảng 10 phút. Bản mới xuất hiện ở tab <strong>Releases</strong>, và mọi máy đang cài sẽ tự nhận cập nhật.</li>
+</ol>
+<hr>
+<h2 id="9-sao-lưu-dữ-liệu"><a class="anchor" href="#9-sao-lưu-dữ-liệu">#</a>9. Sao lưu dữ liệu</h2>
+<ul>
+<li>Menu <strong>Tệp → Sao lưu dữ liệu...</strong> → chọn nơi lưu (nên lưu vào USB hoặc Google Drive). Mỗi tuần nên sao lưu 1 lần.</li>
+<li>Dữ liệu nằm trong thư mục mở bằng <strong>Tệp → Mở thư mục dữ liệu</strong>. Gỡ cài đặt phần mềm <strong>không xoá</strong> thư mục này.</li>
+<li>Muốn khôi phục từ bản sao lưu: liên hệ người hỗ trợ kỹ thuật.</li>
+</ul>
+<hr>
+<h2 id="10-lỗi-thường-gặp"><a class="anchor" href="#10-lỗi-thường-gặp">#</a>10. Lỗi thường gặp</h2>
+<table>
+<thead>
+<tr>
+<th>Thông báo / tình huống</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Windows đã bảo vệ PC của bạn&quot; khi cài</td>
+<td>Bấm <strong>Thông tin thêm → Vẫn chạy</strong>.</td>
+</tr>
+<tr>
+<td>Lỗi có chữ <code>quota</code>, <code>PERMISSION_DENIED</code>, <code>has not been used</code></td>
+<td>Google chưa duyệt quyền API (mục 3.2), hoặc chưa bật đủ 3 API (mục 3.3).</td>
+</tr>
+<tr>
+<td>&quot;Chưa nhập Google Client ID&quot;</td>
+<td>Làm lại mục 3.6.</td>
+</tr>
+<tr>
+<td>Kết nối Google tự mất sau 7 ngày</td>
+<td>Chưa bấm <strong>Xuất bản ứng dụng</strong> ở mục 3.4.</td>
+</tr>
+<tr>
+<td>&quot;Google không trả refresh token&quot;</td>
+<td>Vào <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">https://myaccount.google.com/permissions</a>, gỡ quyền <em>Đăng bài Maps</em>, rồi kết nối lại.</td>
+</tr>
+<tr>
+<td>Bài báo lỗi &quot;invalid argument&quot;</td>
+<td>Link ảnh không mở được công khai, hoặc nội dung có số điện thoại/link.</td>
+</tr>
+<tr>
+<td>Bài hẹn giờ không đăng</td>
+<td>Máy tắt hoặc phần mềm đã bị thoát hẳn. Mở phần mềm lên, bài quá hạn sẽ được đăng ngay.</td>
+</tr>
+<tr>
+<td>Quên mật khẩu nhân viên</td>
+<td>Tài khoản quản trị vào <strong>Nhân viên</strong> → <em>Đổi mật khẩu</em>.</td>
+</tr>
+<tr>
+<td>Phần mềm báo không khởi động được</td>
+<td>Gửi file nhật ký <code>logs/server.log</code> trong thư mục dữ liệu cho người hỗ trợ.</td>
+</tr>
+</tbody></table>
+
+</article>
+</div>
+<footer>Đăng bài Maps – tài liệu kèm phiên bản 1.0.0</footer>
+<script>
+const links=[...document.querySelectorAll("nav.toc a")];
+const idOf=a=>(a.getAttribute("href")||"").slice(1);
+const heads=links.map(a=>document.getElementById(idOf(a))).filter(Boolean);
+function spy(){let cur=null;for(const h of heads){if(h.getBoundingClientRect().top<120)cur=h}
+links.forEach(a=>a.classList.toggle("on",!!cur&&idOf(a)===cur.id))}
+addEventListener("scroll",spy,{passive:true});spy();
+</script>
+</body>
+</html>

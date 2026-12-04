@@ -286,6 +286,17 @@ function showWindow() {
   win.focus();
 }
 
+/* ---------- Tài liệu hướng dẫn ---------- */
+
+function openDocs(page = "index.html") {
+  const file = resourcePath("huong-dan", page);
+  if (!fs.existsSync(file)) {
+    dialog.showMessageBox(win, { type: "warning", message: "Không tìm thấy tài liệu hướng dẫn." });
+    return;
+  }
+  shell.openPath(file); // mở bằng trình duyệt mặc định
+}
+
 /* ---------- Khay hệ thống & menu ---------- */
 
 function autoStartEnabled() {
@@ -305,6 +316,7 @@ function buildTray() {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       { label: "Mở Đăng bài Maps", click: showWindow },
+      { label: "Hướng dẫn sử dụng", click: () => openDocs() },
       { type: "separator" },
       {
         label: "Khởi động cùng Windows",
@@ -370,6 +382,9 @@ function buildMenu() {
     {
       label: "Trợ giúp",
       submenu: [
+        { label: "Hướng dẫn sử dụng", accelerator: "F1", click: () => openDocs("index.html") },
+        { label: "Lịch sử phiên bản", click: () => openDocs("lich-su-phien-ban.html") },
+        { type: "separator" },
         { label: "Kiểm tra cập nhật", click: () => checkForUpdates(true) },
         {
           label: "Thông tin phiên bản",

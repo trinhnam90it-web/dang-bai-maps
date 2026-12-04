@@ -3,18 +3,20 @@
 Phần mềm giúp bạn đăng bài lên các địa điểm doanh nghiệp trên **Google Maps** (Google Business Profile) ngay trên máy tính Windows: tự viết hoặc nhờ AI viết, đăng nhiều địa điểm cùng lúc, hẹn giờ đăng.
 
 > Đọc lần lượt từ trên xuống. Phần 1–4 làm **một lần duy nhất**. Hằng ngày bạn chỉ cần Phần 5.
+>
+> Trong phần mềm, bấm **F1** (hoặc menu **Trợ giúp → Hướng dẫn sử dụng**) để mở lại tài liệu này bằng trình duyệt.
 
 **Mục lục**
-1. Tải và cài đặt phần mềm
-2. Mở lần đầu – tạo tài khoản quản trị
-3. Lấy khoá Google (làm 1 lần, mất khoảng 20 phút)
-4. Kết nối Google Maps
-5. Đăng bài hằng ngày
-6. Khoá AI viết bài (không bắt buộc)
-7. Thêm nhân viên
-8. Phiên bản và cập nhật
-9. Sao lưu dữ liệu
-10. Lỗi thường gặp
+1. [Tải và cài đặt phần mềm](#1-tải-và-cài-đặt-phần-mềm)
+2. [Mở lần đầu – tạo tài khoản quản trị](#2-mở-lần-đầu--tạo-tài-khoản-quản-trị)
+3. [Lấy khoá Google (làm 1 lần)](#3-lấy-khoá-google-làm-1-lần)
+4. [Kết nối Google Maps](#4-kết-nối-google-maps)
+5. [Đăng bài hằng ngày](#5-đăng-bài-hằng-ngày)
+6. [Khoá AI viết bài (không bắt buộc)](#6-khoá-ai-viết-bài-không-bắt-buộc)
+7. [Thêm nhân viên](#7-thêm-nhân-viên)
+8. [Phiên bản và cập nhật](#8-phiên-bản-và-cập-nhật)
+9. [Sao lưu dữ liệu](#9-sao-lưu-dữ-liệu)
+10. [Lỗi thường gặp](#10-lỗi-thường-gặp)
 
 ---
 

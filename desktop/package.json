@@ -71,6 +71,10 @@
       {
         "from": "schema.sql",
         "to": "schema.sql"
+      },
+      {
+        "from": "huong-dan",
+        "to": "huong-dan"
       }
     ],
     "asarUnpack": [

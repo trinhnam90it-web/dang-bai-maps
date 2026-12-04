@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn cài đặt app Đăng bài Google Maps – Đăng bài Maps</title>
+<style>
+:root{--brand:#1a73e8;--text:#1f2328;--muted:#5f6368;--line:#e3e6ea;--bg:#f6f7f9;--code:#f1f3f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 18px;padding:10px 24px;min-height:60px;flex-wrap:wrap}
+header .brand{font-weight:700;font-size:17px;margin-right:12px;color:var(--text);text-decoration:none}
+header a{color:var(--brand);text-decoration:none;font-size:15px}
+header a.active{font-weight:700;color:var(--text)}
+header .spacer{flex:1}
+header button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:24px}
+nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px}
+nav.toc .t{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 10px 6px}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+nav.toc a:hover{background:#eef3fd}
+nav.toc a.on{background:#e8f0fe;color:var(--brand);font-weight:600}
+article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 40px 40px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+h1 .anchor,h2 .anchor,h3 .anchor{display:none}
+h2:hover .anchor,h3:hover .anchor{display:inline;margin-left:-1em;padding-right:.25em;color:#c0c4c9;text-decoration:none;position:absolute;transform:translateX(-4px)}
+a{color:var(--brand)}
+code{background:var(--code);padding:.12em .4em;border-radius:5px;font-size:.92em;font-family:Consolas,"SFMono-Regular",monospace;word-break:break-word}
+pre{background:#1f2328;color:#e6edf3;padding:14px 16px;border-radius:10px;overflow:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:16px 0;padding:10px 16px;background:#fef7e0;border-left:4px solid #f9ab00;border-radius:8px}
+blockquote p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#f8f9fa}
+li{margin:4px 0}
+hr{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+@media (max-width:900px){header{position:static;padding:10px 14px}header .spacer{display:none}html{scroll-padding-top:10px}nav.toc{top:0}.wrap{grid-template-columns:1fr;padding:12px}nav.toc{position:static;max-height:none}article{padding:20px}}
+@media print{header,nav.toc,footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">📍 Đăng bài Maps</a>
+  <a href="index.html">Hướng dẫn sử dụng</a><a href="lich-su-phien-ban.html">Lịch sử phiên bản</a><a href="chay-tren-may-chu.html" class="active">Chạy trên máy chủ (nâng cao)</a>
+  <span class="spacer"></span>
+  <button onclick="print()">🖨 In / Lưu PDF</button>
+</header>
+<div class="wrap">
+<nav class="toc"><div class="t">Nội dung</div><a href="#bước-1-xin-quyền-google-business-profile-api-làm-ngay-vì-phải-chờ-duyệt">Bước 1. Xin quyền Google Business Profile API (làm NGAY vì phải chờ duyệt)</a><a href="#bước-2-bật-api-và-tạo-oauth-client">Bước 2. Bật API và tạo OAuth client</a><a href="#bước-3-tạo-cơ-sở-dữ-liệu-supabase">Bước 3. Tạo cơ sở dữ liệu Supabase</a><a href="#bước-4-đưa-app-lên-vercel">Bước 4. Đưa app lên Vercel</a><a href="#bước-5-bật-lịch-tự-đăng-bài-hẹn-giờ">Bước 5. Bật lịch tự đăng bài hẹn giờ</a><a href="#bước-6-sử-dụng">Bước 6. Sử dụng</a><a href="#bước-7-phần-mềm-cài-trên-máy-windows-tự-cập-nhật">Bước 7. Phần mềm cài trên máy Windows (tự cập nhật)</a><a href="#lưu-ý-để-không-bị-google-khoá-hồ-sơ">Lưu ý để không bị Google khoá hồ sơ</a><a href="#lỗi-thường-gặp">Lỗi thường gặp</a><a href="#chạy-thử-trên-máy-cho-lập-trình-viên">Chạy thử trên máy (cho lập trình viên)</a></nav>
+<article>
+<blockquote>
+<p>Tài liệu này dành cho cách chạy trên máy chủ (Vercel + Supabase). Bản cài trên máy Windows xem <a href="index.html">HUONG-DAN.md</a>.</p>
+</blockquote>
+<h1 id="hướng-dẫn-cài-đặt-app-đăng-bài-google-maps"><a class="anchor" href="#hướng-dẫn-cài-đặt-app-đăng-bài-google-maps">#</a>Hướng dẫn cài đặt app &quot;Đăng bài Google Maps&quot;</h1>
+<p>App giúp nhân viên đăng bài lên các địa điểm Google Business Profile (Google Maps) <strong>mà không cần biết tài khoản Google của chủ doanh nghiệp</strong>. Chủ doanh nghiệp kết nối Google 1 lần, tạo tài khoản cho nhân viên, giao địa điểm cho từng người.</p>
+<p><strong>Tính năng</strong></p>
+<ul>
+<li>Đăng bài lên 1 hoặc nhiều địa điểm cùng lúc, kèm ảnh và nút bấm (Gọi ngay, Tìm hiểu thêm, Đặt hàng...)</li>
+<li>AI viết bài: mỗi địa điểm một bài khác nhau, có nhắc khu vực (tốt cho SEO local)</li>
+<li>Hẹn giờ đăng, tự đăng đúng giờ</li>
+<li>Phân quyền nhân viên theo địa điểm, tuỳ chọn bắt buộc duyệt bài</li>
+<li>Xem lỗi, thử lại, xoá bài (xoá cả trên Google)</li>
+</ul>
+<p><strong>Chi phí dự kiến:</strong> Vercel và Supabase gói miễn phí đủ dùng cho 5 địa điểm. AI viết bài tính theo lượt dùng, mỗi lần viết 5 bài chỉ khoảng vài trăm đến 1–2 nghìn đồng.</p>
+<hr>
+<h2 id="bước-1-xin-quyền-google-business-profile-api-làm-ngay-vì-phải-chờ-duyệt"><a class="anchor" href="#bước-1-xin-quyền-google-business-profile-api-làm-ngay-vì-phải-chờ-duyệt">#</a>Bước 1. Xin quyền Google Business Profile API (làm NGAY vì phải chờ duyệt)</h2>
+<ol>
+<li>Vào <a href="https://console.cloud.google.com" target="_blank" rel="noreferrer">https://console.cloud.google.com</a>, đăng nhập bằng tài khoản Google <strong>đang quản lý 5 địa điểm</strong>, tạo một Project mới (VD: <code>dang-bai-maps</code>).</li>
+<li>Ghi lại <strong>Project number</strong> (trang chủ Project).</li>
+<li>Vào trang đăng ký quyền truy cập: <a href="https://developers.google.com/my-business/content/prereqs" target="_blank" rel="noreferrer">https://developers.google.com/my-business/content/prereqs</a> → bấm vào form <strong>&quot;GBP API contact form&quot;</strong>, chọn <em>Application for Basic API Access</em>. Điền:<ul>
+<li>Email: email của tài khoản trên</li>
+<li>Project number: số ở bước 2</li>
+<li>Mô tả: &quot;Công cụ nội bộ để đăng bài cho 5 địa điểm doanh nghiệp của tôi&quot;</li>
+</ul>
+</li>
+<li>Chờ Google duyệt (thường vài ngày đến 2 tuần, có email báo). <strong>Khi chưa được duyệt, app sẽ báo lỗi quota/permission khi kết nối — đó là bình thường.</strong></li>
+</ol>
+<p>Trong lúc chờ, làm tiếp các bước dưới.</p>
+<h2 id="bước-2-bật-api-và-tạo-oauth-client"><a class="anchor" href="#bước-2-bật-api-và-tạo-oauth-client">#</a>Bước 2. Bật API và tạo OAuth client</h2>
+<p>Trong Google Cloud Console (đúng Project ở trên):</p>
+<ol>
+<li><strong>APIs &amp; Services → Library</strong>, tìm và bấm <strong>Enable</strong> cho cả 3:<ul>
+<li>My Business Account Management API</li>
+<li>My Business Business Information API</li>
+<li>Google My Business API</li>
+</ul>
+</li>
+<li><strong>APIs &amp; Services → OAuth consent screen</strong>:<ul>
+<li>User type: <strong>External</strong></li>
+<li>App name: Đăng bài Maps; điền email hỗ trợ</li>
+<li>Scopes: thêm <code>https://www.googleapis.com/auth/business.manage</code></li>
+<li>Sau khi tạo xong, bấm <strong>Publish app</strong> (chuyển sang <em>In production</em>). Nếu để <em>Testing</em>, kết nối Google sẽ tự hết hạn sau 7 ngày. Khi đăng nhập Google sẽ cảnh báo &quot;ứng dụng chưa được xác minh&quot; → bấm <em>Nâng cao → Tiếp tục</em>, vì đây là app của chính bạn.</li>
+</ul>
+</li>
+<li><strong>APIs &amp; Services → Credentials → Create credentials → OAuth client ID</strong>:<ul>
+<li>Application type: <strong>Web application</strong></li>
+<li>Authorized redirect URIs: <code>https://TEN-APP.vercel.app/api/google/callback</code> (điền sau Bước 4 khi đã có địa chỉ web thật)</li>
+<li>Lưu lại <strong>Client ID</strong> và <strong>Client secret</strong>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="bước-3-tạo-cơ-sở-dữ-liệu-supabase"><a class="anchor" href="#bước-3-tạo-cơ-sở-dữ-liệu-supabase">#</a>Bước 3. Tạo cơ sở dữ liệu Supabase</h2>
+<ol>
+<li>Đăng ký <a href="https://supabase.com" target="_blank" rel="noreferrer">https://supabase.com</a> → <strong>New project</strong> (Region: Singapore).</li>
+<li><strong>SQL Editor</strong> → dán toàn bộ nội dung file <code>db/schema.sql</code> → <strong>Run</strong>.</li>
+<li><strong>Connect</strong> (nút trên cùng) → mục <strong>Transaction pooler</strong> → copy chuỗi kết nối (cổng 6543), thay <code>[YOUR-PASSWORD]</code> bằng mật khẩu database. Đây là <code>DATABASE_URL</code>.</li>
+<li>(Tuỳ chọn, để tải ảnh trực tiếp) <strong>Storage → New bucket</strong> tên <code>post-images</code>, bật <strong>Public bucket</strong>. Vào <strong>Project Settings → API</strong> lấy <code>Project URL</code> (= <code>SUPABASE_URL</code>) và <code>service_role</code> key (= <code>SUPABASE_SERVICE_ROLE_KEY</code>). Không có bước này thì vẫn đăng ảnh được bằng cách dán link ảnh.</li>
+</ol>
+<h2 id="bước-4-đưa-app-lên-vercel"><a class="anchor" href="#bước-4-đưa-app-lên-vercel">#</a>Bước 4. Đưa app lên Vercel</h2>
+<ol>
+<li>Tạo repo trên <a href="https://github.com" target="_blank" rel="noreferrer">https://github.com</a> (để <strong>Private</strong>) và đưa thư mục code này lên.</li>
+<li>Vào <a href="https://vercel.com" target="_blank" rel="noreferrer">https://vercel.com</a> → <strong>Add New → Project</strong> → chọn repo vừa tạo.</li>
+<li>Mục <strong>Environment Variables</strong>, thêm các biến trong file <code>.env.example</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Biến</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATABASE_URL</code></td>
+<td>chuỗi kết nối ở Bước 3</td>
+</tr>
+<tr>
+<td><code>SESSION_SECRET</code></td>
+<td>chuỗi ngẫu nhiên dài ≥ 32 ký tự (gõ bừa chữ + số, giữ bí mật)</td>
+</tr>
+<tr>
+<td><code>APP_URL</code></td>
+<td>địa chỉ web của app, VD <code>https://dang-bai-maps.vercel.app</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code></td>
+<td>ở Bước 2</td>
+</tr>
+<tr>
+<td><code>CRON_SECRET</code></td>
+<td>một chuỗi ngẫu nhiên khác</td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>(tuỳ chọn) key AI lấy tại <a href="https://console.anthropic.com" target="_blank" rel="noreferrer">https://console.anthropic.com</a></td>
+</tr>
+<tr>
+<td><code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code></td>
+<td>(tuỳ chọn) ở Bước 3</td>
+</tr>
+</tbody></table>
+<ol start="4">
+<li>Bấm <strong>Deploy</strong>. Xong, lấy địa chỉ web thật, cập nhật lại <code>APP_URL</code> (nếu khác) và <strong>Redirect URI</strong> ở Bước 2, rồi <strong>Redeploy</strong>.</li>
+</ol>
+<h2 id="bước-5-bật-lịch-tự-đăng-bài-hẹn-giờ"><a class="anchor" href="#bước-5-bật-lịch-tự-đăng-bài-hẹn-giờ">#</a>Bước 5. Bật lịch tự đăng bài hẹn giờ</h2>
+<p>Trong Supabase → <strong>SQL Editor</strong>, chạy (thay địa chỉ app và CRON_SECRET):</p>
+<pre><code class="language-sql">create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select cron.schedule(&#39;dang-bai-hen-gio&#39;, &#39;*/5 * * * *&#39;, $$
+  select net.http_get(
+    url := &#39;https://TEN-APP.vercel.app/api/cron/publish&#39;,
+    headers := jsonb_build_object(&#39;Authorization&#39;, &#39;Bearer CRON_SECRET_CUA_BAN&#39;)
+  );
+$$);
+</code></pre>
+<p>Cứ 5 phút, app kiểm tra và đăng các bài đến giờ hẹn.</p>
+<h2 id="bước-6-sử-dụng"><a class="anchor" href="#bước-6-sử-dụng">#</a>Bước 6. Sử dụng</h2>
+<ol>
+<li>Mở địa chỉ app → tạo <strong>tài khoản quản trị</strong> (chỉ hiện lần đầu).</li>
+<li><strong>Kết nối Google</strong> → đăng nhập tài khoản quản lý địa điểm → Cho phép. App tự lấy danh sách địa điểm.</li>
+<li><strong>Nhân viên</strong> → tạo tài khoản và tick các địa điểm họ được đăng. Gửi email + mật khẩu cho nhân viên.</li>
+<li><strong>Cài đặt</strong> → bật &quot;phải duyệt&quot; nếu muốn kiểm soát bài trước khi lên Google; điền link website mặc định.</li>
+<li><strong>+ Tạo bài</strong> → chọn địa điểm → tự viết hoặc bấm <em>AI viết bài</em> → ảnh, nút bấm → Đăng ngay / Hẹn giờ.</li>
+</ol>
+<h2 id="bước-7-phần-mềm-cài-trên-máy-windows-tự-cập-nhật"><a class="anchor" href="#bước-7-phần-mềm-cài-trên-máy-windows-tự-cập-nhật">#</a>Bước 7. Phần mềm cài trên máy Windows (tự cập nhật)</h2>
+<p>Sau khi app đã chạy trên Vercel (Bước 4), bạn có thể phát file cài <code>.exe</code> cho mình và nhân viên.
+Phần mềm mở đúng app trên máy chủ chung, nên mọi người dùng chung dữ liệu và kết nối Google.</p>
+<p><strong>Làm 1 lần:</strong></p>
+<ol>
+<li>Repo GitHub (Bước 4) để chế độ <strong>Public</strong>, để phần mềm tải được bản cập nhật mà không cần mật khẩu. Code không chứa mật khẩu nào, vì mọi khoá bí mật đều nằm trong Vercel.</li>
+<li>Trên GitHub, vào repo → <strong>Settings → Secrets and variables → Actions → tab Variables → New repository variable</strong>:<ul>
+<li>Name: <code>APP_URL</code></li>
+<li>Value: địa chỉ app, VD <code>https://dang-bai-maps.vercel.app</code></li>
+</ul>
+</li>
+</ol>
+<p><strong>Tạo file cài đặt / phát hành bản mới:</strong></p>
+<ol>
+<li>Repo → tab <strong>Actions</strong> → <strong>Phát hành phần mềm Windows</strong> → <strong>Run workflow</strong>.</li>
+<li>Nhập số phiên bản: lần đầu <code>1.0.0</code>, lần sau tăng dần (<code>1.0.1</code>, <code>1.0.2</code>...) → <strong>Run workflow</strong>.</li>
+<li>Khoảng 5–10 phút sau, vào tab <strong>Releases</strong> sẽ có file <code>DangBaiMaps-Setup-x.y.z.exe</code>.</li>
+</ol>
+<p><strong>Cài cho mỗi máy:</strong></p>
+<ol>
+<li>Tải file <code>.exe</code> ở trang Releases: <code>https://github.com/TEN-BAN/TEN-REPO/releases/latest</code></li>
+<li>Mở file. Lần đầu Windows có thể báo <em>&quot;Windows đã bảo vệ PC của bạn&quot;</em> vì phần mềm chưa mua chữ ký số. Bấm <strong>Thông tin thêm → Vẫn chạy</strong>.</li>
+<li>Phần mềm tự cài và tạo biểu tượng <strong>Đăng bài Maps</strong> trên màn hình. Đăng nhập bằng tài khoản app (không phải tài khoản Google).</li>
+</ol>
+<p><strong>Cập nhật:</strong></p>
+<ul>
+<li><strong>Tính năng, giao diện, sửa lỗi:</strong> chỉ cần cập nhật code trên Vercel. Mọi máy nhận bản mới <strong>ngay lập tức</strong>, không phải cài lại.</li>
+<li><strong>Bản thân phần mềm</strong> (ít khi cần): phát hành bản mới như trên. Phần mềm tự kiểm tra mỗi 4 giờ, tự tải và hỏi &quot;Cập nhật ngay / Để sau&quot;. Cũng có thể bấm menu <strong>Trợ giúp → Kiểm tra cập nhật</strong>.</li>
+</ul>
+<p><strong>Lưu ý:</strong> bước <strong>Kết nối Google</strong> (chỉ làm 1 lần) phải làm trên trình duyệt Chrome/Edge, vì Google không cho đăng nhập bên trong phần mềm. Bấm nút này trong phần mềm sẽ tự mở trình duyệt.</p>
+<h2 id="lưu-ý-để-không-bị-google-khoá-hồ-sơ"><a class="anchor" href="#lưu-ý-để-không-bị-google-khoá-hồ-sơ">#</a>Lưu ý để không bị Google khoá hồ sơ</h2>
+<ul>
+<li>Không đăng y hệt một nội dung cho nhiều địa điểm; dùng <em>Viết riêng cho từng địa điểm</em> hoặc AI.</li>
+<li>Dùng ảnh thật của xưởng, sản phẩm. Ảnh JPG/PNG, tối thiểu 250×250 px, 10 KB.</li>
+<li>Không chèn số điện thoại hay đường link vào nội dung bài, Google hay từ chối. Dùng nút bấm thay thế.</li>
+<li>Đều đặn 2–3 bài/tuần mỗi địa điểm tốt hơn đăng dồn nhiều bài một lúc.</li>
+<li>Tên doanh nghiệp trên Google nên đúng tên trên biển hiệu, không nhồi từ khoá.</li>
+</ul>
+<h2 id="lỗi-thường-gặp"><a class="anchor" href="#lỗi-thường-gặp">#</a>Lỗi thường gặp</h2>
+<table>
+<thead>
+<tr>
+<th>Thông báo</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>quota</code>, <code>PERMISSION_DENIED</code>, <code>has not been used in project</code></td>
+<td>Chưa được duyệt API (Bước 1) hoặc chưa bật đủ 3 API (Bước 2).</td>
+</tr>
+<tr>
+<td><code>redirect_uri_mismatch</code></td>
+<td>Redirect URI ở Bước 2 phải đúng y <code>APP_URL</code> + <code>/api/google/callback</code>.</td>
+</tr>
+<tr>
+<td>&quot;Google không trả refresh token&quot;</td>
+<td>Vào <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">https://myaccount.google.com/permissions</a> gỡ quyền app rồi kết nối lại.</td>
+</tr>
+<tr>
+<td>Kết nối tự mất sau 7 ngày</td>
+<td>OAuth consent screen còn ở chế độ <em>Testing</em>: bấm <em>Publish app</em>.</td>
+</tr>
+<tr>
+<td>Bài lỗi &quot;invalid argument&quot;</td>
+<td>Thường do ảnh không tải được (link không công khai) hoặc nội dung chứa link/số điện thoại.</td>
+</tr>
+</tbody></table>
+<h2 id="chạy-thử-trên-máy-cho-lập-trình-viên"><a class="anchor" href="#chạy-thử-trên-máy-cho-lập-trình-viên">#</a>Chạy thử trên máy (cho lập trình viên)</h2>
+<pre><code class="language-bash">npm install
+cp .env.example .env.local   # điền giá trị
+npm run dev
+</code></pre>
+
+</article>
+</div>
+<footer>Đăng bài Maps – tài liệu kèm phiên bản 1.0.0</footer>
+<script>
+const links=[...document.querySelectorAll("nav.toc a")];
+const idOf=a=>(a.getAttribute("href")||"").slice(1);
+const heads=links.map(a=>document.getElementById(idOf(a))).filter(Boolean);
+function spy(){let cur=null;for(const h of heads){if(h.getBoundingClientRect().top<120)cur=h}
+links.forEach(a=>a.classList.toggle("on",!!cur&&idOf(a)===cur.id))}
+addEventListener("scroll",spy,{passive:true});spy();
+</script>
+</body>
+</html>

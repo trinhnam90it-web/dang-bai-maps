@@ -46,8 +46,9 @@ jobs:
         shell: bash
         run: |
           npm ci
-          node prepare-server.js
           npm version "${{ inputs.version }}" --no-git-tag-version --allow-same-version
+          node ../scripts/build-docs.mjs
+          node prepare-server.js
 
       - name: Build và phát hành lên GitHub Releases
         working-directory: desktop
