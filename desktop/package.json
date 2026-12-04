@@ -57,6 +57,8 @@
     },
     "publish": {
       "provider": "github",
+      "owner": "trinhnam90it-web",
+      "repo": "dang-bai-maps",
       "releaseType": "release"
     },
     "extraResources": [
@@ -80,5 +82,6 @@
     "asarUnpack": [
       "node_modules/@electric-sql/**"
     ]
-  }
+  },
+  "repository": "https://github.com/trinhnam90it-web/dang-bai-maps"
 }
