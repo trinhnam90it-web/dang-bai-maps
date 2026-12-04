@@ -50,9 +50,35 @@ jobs:
           node ../scripts/build-docs.mjs
           node prepare-server.js
 
-      - name: Build và phát hành lên GitHub Releases
+      - name: Tạo bản phát hành nháp
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Phiên bản v$VERSION đã tồn tại. Hãy nhập số phiên bản lớn hơn."; exit 1
+          fi
+          # Ghi chú phát hành lấy từ mục tương ứng trong CHANGELOG.md
+          awk -v v="$VERSION" '$0 ~ "^## "v"( |$)" {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Phiên bản $VERSION" > notes.md
+          gh release create "v$VERSION" --draft --title "Đăng bài Maps $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+
+      - name: Build và tải file lên bản phát hành
         working-directory: desktop
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win --publish always
+
+      - name: Công bố bản phát hành
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release view "v$VERSION" --json assets --jq '.assets[].name'
+          for f in DangBaiMaps-Setup.exe latest.yml; do
+            gh release view "v$VERSION" --json assets --jq '.assets[].name' | grep -qx "$f" || { echo "Thiếu file $f"; exit 1; }
+          done
+          gh release edit "v$VERSION" --draft=false --latest
