@@ -110,7 +110,7 @@ Phần mềm mở đúng app trên máy chủ chung, nên mọi người dùng c
 **Tạo file cài đặt / phát hành bản mới:**
 1. Repo → tab **Actions** → **Phát hành phần mềm Windows** → **Run workflow**.
 2. Nhập số phiên bản: lần đầu `1.0.0`, lần sau tăng dần (`1.0.1`, `1.0.2`...) → **Run workflow**.
-3. Khoảng 5–10 phút sau, vào tab **Releases** sẽ có file `DangBaiMaps-Setup-x.y.z.exe`.
+3. Khoảng 5–10 phút sau, vào tab **Releases** sẽ có file `DangBaiMaps-Setup.exe`.
 
 **Cài cho mỗi máy:**
 1. Tải file `.exe` ở trang Releases: `https://github.com/TEN-BAN/TEN-REPO/releases/latest`

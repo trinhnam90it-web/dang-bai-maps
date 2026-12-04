@@ -38,9 +38,19 @@ th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-ali
 th{background:#f8f9fa}
 li{margin:4px 0}
 hr{display:none}
+a.dl{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:17px;margin:6px 0;box-shadow:0 2px 6px rgba(26,115,232,.3)}
+a.dl:hover{background:#1557b0}
+a.dl strong,a.dl{font-weight:700}
+.todo{display:inline-block;background:#fef7e0;border:1px dashed #f9ab00;border-radius:8px;padding:6px 12px}
+.todo small{color:var(--muted);font-weight:400}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 @media (max-width:900px){header{position:static;padding:10px 14px}header .spacer{display:none}html{scroll-padding-top:10px}nav.toc{top:0}.wrap{grid-template-columns:1fr;padding:12px}nav.toc{position:static;max-height:none}article{padding:20px}}
-@media print{header,nav.toc,footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
+@media print{header,nav.toc,a.dl{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:17px;margin:6px 0;box-shadow:0 2px 6px rgba(26,115,232,.3)}
+a.dl:hover{background:#1557b0}
+a.dl strong,a.dl{font-weight:700}
+.todo{display:inline-block;background:#fef7e0;border:1px dashed #f9ab00;border-radius:8px;padding:6px 12px}
+.todo small{color:var(--muted);font-weight:400}
+footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -75,15 +85,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <hr>
 <h2 id="1-tải-và-cài-đặt-phần-mềm"><a class="anchor" href="#1-tải-và-cài-đặt-phần-mềm">#</a>1. Tải và cài đặt phần mềm</h2>
 <ol>
-<li>Mở trang tải phần mềm: <code>https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases/latest</code>
-(thay bằng tên tài khoản và repo GitHub của bạn).</li>
-<li>Ở mục <strong>Assets</strong>, bấm file <strong><code>DangBaiMaps-Setup-1.0.0.exe</code></strong> để tải về.</li>
-<li>Mở file vừa tải.<ul>
+<li><p>Bấm vào link sau, file cài đặt sẽ được tải về ngay:</p>
+<p><strong><span class="todo">⬇ Tải phần mềm Đăng bài Maps (bản mới nhất) <small>(link sẽ có khi phần mềm được phát hành trên GitHub)</small></span></strong></p>
+<p>Muốn xem tất cả các phiên bản: <span class="todo">trang phát hành <small>(link sẽ có khi phần mềm được phát hành trên GitHub)</small></span>.</p>
+</li>
+<li><p>Chờ tải xong file <strong><code>DangBaiMaps-Setup.exe</code></strong> (khoảng 100 MB). File nằm trong thư mục <strong>Downloads (Tải xuống)</strong>.</p>
+</li>
+<li><p>Mở file vừa tải.</p>
+<ul>
 <li>Nếu Windows hiện <strong>&quot;Windows đã bảo vệ PC của bạn&quot;</strong>, bấm <strong>Thông tin thêm</strong> → <strong>Vẫn chạy</strong>.
 Thông báo này xuất hiện vì phần mềm chưa mua chữ ký số, không phải virus.</li>
 </ul>
 </li>
-<li>Phần mềm tự cài trong vài giây, sau đó có biểu tượng <strong>Đăng bài Maps</strong> trên màn hình (Desktop).</li>
+<li><p>Phần mềm tự cài trong vài giây, sau đó có biểu tượng <strong>Đăng bài Maps</strong> trên màn hình (Desktop).</p>
+</li>
 </ol>
 <p><strong>Yêu cầu:</strong> Windows 10 hoặc 11 (64-bit), có Internet.</p>
 <hr>

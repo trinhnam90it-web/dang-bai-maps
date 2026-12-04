@@ -2,6 +2,7 @@
 // Chạy: npm run docs  → kết quả trong thư mục huong-dan/
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 
@@ -21,6 +22,25 @@ const LINK_MAP = {
   "CHANGELOG.md": "lich-su-phien-ban.html",
   "docs/HUONG-DAN-MAY-CHU.md": "chay-tren-may-chu.html",
 };
+
+/**
+ * Tên repo GitHub (chủ/tên) để tạo link tải phần mềm. Lấy theo thứ tự:
+ * biến GITHUB_REPOSITORY (khi build trên GitHub), git remote "origin", trường "repository" trong package.json.
+ */
+function detectRepo() {
+  if (process.env.GITHUB_REPOSITORY) return process.env.GITHUB_REPOSITORY;
+  const fromUrl = (u) => u?.match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?\/?$/)?.[1];
+  try {
+    const r = fromUrl(execSync("git remote get-url origin", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim());
+    if (r) return r;
+  } catch {
+    /* chưa có remote */
+  }
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+  return fromUrl(typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url) ?? null;
+}
+const REPO = detectRepo();
+const PLACEHOLDER = "TEN-TAI-KHOAN/TEN-REPO";
 
 /** Cùng cách tạo mã neo như GitHub, để mục lục chạy được ở cả 2 nơi. */
 export function slug(text) {
@@ -52,8 +72,13 @@ function render(md) {
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
         const mapped = LINK_MAP[href] ?? href;
+        if (mapped.includes(PLACEHOLDER)) {
+          // Chưa biết repo: không tạo link hỏng, hiện ghi chú thay thế
+          return `<span class="todo">${text} <small>(link sẽ có khi phần mềm được phát hành trên GitHub)</small></span>`;
+        }
         const external = /^https?:/i.test(mapped);
-        return `<a href="${esc(mapped)}"${title ? ` title="${esc(title)}"` : ""}${external ? ' target="_blank" rel="noreferrer"' : ""}>${text}</a>`;
+        const isDownload = /\/releases\/latest\/download\//.test(mapped);
+        return `<a href="${esc(mapped)}"${isDownload ? ' class="dl"' : ""}${title ? ` title="${esc(title)}"` : ""}${external && !isDownload ? ' target="_blank" rel="noreferrer"' : ""}>${text}</a>`;
       },
     },
   });
@@ -94,9 +119,19 @@ th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-ali
 th{background:#f8f9fa}
 li{margin:4px 0}
 hr{display:none}
+a.dl{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:17px;margin:6px 0;box-shadow:0 2px 6px rgba(26,115,232,.3)}
+a.dl:hover{background:#1557b0}
+a.dl strong,a.dl{font-weight:700}
+.todo{display:inline-block;background:#fef7e0;border:1px dashed #f9ab00;border-radius:8px;padding:6px 12px}
+.todo small{color:var(--muted);font-weight:400}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 @media (max-width:900px){header{position:static;padding:10px 14px}header .spacer{display:none}html{scroll-padding-top:10px}nav.toc{top:0}.wrap{grid-template-columns:1fr;padding:12px}nav.toc{position:static;max-height:none}article{padding:20px}}
-@media print{header,nav.toc,footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
+@media print{header,nav.toc,a.dl{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:17px;margin:6px 0;box-shadow:0 2px 6px rgba(26,115,232,.3)}
+a.dl:hover{background:#1557b0}
+a.dl strong,a.dl{font-weight:700}
+.todo{display:inline-block;background:#fef7e0;border:1px dashed #f9ab00;border-radius:8px;padding:6px 12px}
+.todo small{color:var(--muted);font-weight:400}
+footer{display:none}.wrap{display:block;padding:0}article{border:0;padding:0}a{color:inherit}h2{break-after:avoid}}
 `;
 
 const JS = `
@@ -113,7 +148,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const version = JSON.parse(fs.readFileSync(path.join(root, "desktop", "package.json"), "utf8")).version;
 
 for (const page of PAGES) {
-  const md = fs.readFileSync(path.join(root, page.src), "utf8");
+  let md = fs.readFileSync(path.join(root, page.src), "utf8");
+  if (REPO) md = md.replaceAll(PLACEHOLDER, REPO);
   const { body, toc } = render(md);
   const title = (md.match(/^#\s+(.+)$/m)?.[1] ?? page.nav).replace(/[*`"]/g, "");
   const nav = PAGES.map(
@@ -151,3 +187,5 @@ ${body}
   fs.writeFileSync(path.join(outDir, page.out), html);
   console.log("✔", page.out, `(${toc.length} mục)`);
 }
+
+console.log(REPO ? `Link tải phần mềm: https://github.com/${REPO}/releases/latest/download/DangBaiMaps-Setup.exe` : "⚠ Chưa biết repo GitHub: link tải phần mềm chưa được chèn.");

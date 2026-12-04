@@ -25,7 +25,7 @@
     "appId": "vn.namhong.dangbaimaps",
     "productName": "Đăng bài Maps",
     "executableName": "DangBaiMaps",
-    "artifactName": "DangBaiMaps-Setup-${version}.${ext}",
+    "artifactName": "DangBaiMaps-Setup.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"

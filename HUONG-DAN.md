@@ -22,9 +22,12 @@ Phần mềm giúp bạn đăng bài lên các địa điểm doanh nghiệp tr�
 
 ## 1. Tải và cài đặt phần mềm
 
-1. Mở trang tải phần mềm: `https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases/latest`
-   (thay bằng tên tài khoản và repo GitHub của bạn).
-2. Ở mục **Assets**, bấm file **`DangBaiMaps-Setup-1.0.0.exe`** để tải về.
+1. Bấm vào link sau, file cài đặt sẽ được tải về ngay:
+
+   **[⬇ Tải phần mềm Đăng bài Maps (bản mới nhất)](https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases/latest/download/DangBaiMaps-Setup.exe)**
+
+   Muốn xem tất cả các phiên bản: [trang phát hành](https://github.com/TEN-TAI-KHOAN/TEN-REPO/releases).
+2. Chờ tải xong file **`DangBaiMaps-Setup.exe`** (khoảng 100 MB). File nằm trong thư mục **Downloads (Tải xuống)**.
 3. Mở file vừa tải.
    - Nếu Windows hiện **"Windows đã bảo vệ PC của bạn"**, bấm **Thông tin thêm** → **Vẫn chạy**.
      Thông báo này xuất hiện vì phần mềm chưa mua chữ ký số, không phải virus.
